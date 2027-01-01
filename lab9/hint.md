@@ -1,3 +1,3 @@
-# Lab 9 Hint
+# Hint — Lab 9
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+Check the `role` cookie sent by the server (Base64-encoded). Decode it, change `viewer` to `admin`, re-encode in Base64, and request `/` again.

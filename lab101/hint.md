@@ -1,3 +1,3 @@
-# Lab 101 Hint
+# Hint — Lab 101
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+Check the HTML source on `/` for the trusted gateway header name and value (`X-Internal-Gateway: egress-gw-01`).

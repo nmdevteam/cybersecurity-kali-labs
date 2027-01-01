@@ -1,3 +1,3 @@
-# Lab 85 Hint
+# Hint — Lab 85
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+The `/api/token` endpoint rate-limits/blocks external clients. Pass `X-Forwarded-For: 127.0.0.10` (mentioned in the response message).

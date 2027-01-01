@@ -1,3 +1,3 @@
-# Lab 16 Hint
+# Hint — Lab 16
 
-> Request `http://127.0.0.1:8116/robots.txt` with `curl -i` and inspect any disallowed paths.
+Fetch `http://127.0.0.1:8116/sitemap.xml` to discover the hidden endpoint `/internal-diag-016`.

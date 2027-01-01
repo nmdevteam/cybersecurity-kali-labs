@@ -1,3 +1,3 @@
-# Lab 105 Hint
+# Hint — Lab 105
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+Inspect the form on `/`. Submit a `POST /escalate` request with `tier=tier2`.

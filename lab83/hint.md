@@ -1,3 +1,3 @@
-# Lab 83 Hint
+# Hint — Lab 83
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+Pass `?q=debug` to `/search` to inspect the reflected diagnostic comment and reveal the hidden endpoint `/debug-trace`.

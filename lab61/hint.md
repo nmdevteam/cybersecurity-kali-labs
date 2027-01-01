@@ -1,3 +1,3 @@
-# Lab 61 Hint
+# Hint — Lab 61
 
-> Check `logs/audit.log` to locate the config file, then decode it: The flagged value is hexadecimal—convert it back to ASCII using `xxd -r -p` or Python.
+Inspect `configs/export.conf` and decode the `hex` artifact (`xxd -r -p`).

@@ -1,3 +1,3 @@
-# Lab 41 Hint
+# Hint — Lab 41
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+Query `/api/profiles` to enumerate usernames, then call `/api/profile?user=netops-lead` to inspect the full JSON note.

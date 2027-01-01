@@ -7,7 +7,7 @@
 
 ## Setup & Execution on Kali Linux
 1. **Terminal 1:** `cd lab85 && python3 server/start_lab.py`
-2. **Browser / Terminal 2:** Visit `http://127.0.0.1:8585`, inspect the `/record?id=` parameter, and recover `FLAG{...}`.
+2. **Terminal 2:** Call `http://127.0.0.1:8585/api/token` and bypass the 429 check using `X-Forwarded-For`.
 *(Skip reading `server/start_lab.py` until after solving.)*
 
 ## Challenge

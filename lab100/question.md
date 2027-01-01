@@ -7,8 +7,8 @@
 
 ## Setup & Execution on Kali Linux
 1. `cd lab100`
-2. Inspect `notes/`, `logs/`, and `configs/` from your Kali terminal.
-3. Decode the artifact you locate to recover `FLAG{...}`.
+2. Inspect `notes/`, `logs/`, and `configs/export.conf` from your Kali terminal.
+3. Identify and decode the `reversed` artifact to recover `FLAG{...}`.
 
 ## Challenge
 Investigate this isolated **Fragmentation Log Forensics** lab and recover the unique challenge flag in the format `FLAG{...}`.

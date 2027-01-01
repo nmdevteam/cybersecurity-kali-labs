@@ -1,3 +1,3 @@
-# Lab 76 Hint
+# Hint — Lab 76
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+Look at the export link on `/` (`/export?format=csv&scope=public`). Try changing `scope=public` to `scope=all`.

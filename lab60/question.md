@@ -7,7 +7,7 @@
 
 ## Setup & Execution on Kali Linux
 1. **Terminal 1:** `cd lab60 && python3 server/start_lab.py`
-2. **Browser / Terminal 2:** Visit `http://127.0.0.1:8560`, inspect the `/record?id=` parameter, and recover `FLAG{...}`.
+2. **Terminal 2:** Probe `http://127.0.0.1:8560/api/patch-audit` with `OPTIONS` and send the required `POST` request.
 *(Skip reading `server/start_lab.py` until after solving.)*
 
 ## Challenge

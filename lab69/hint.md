@@ -1,3 +1,3 @@
-# Lab 69 Hint
+# Hint — Lab 69
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+Check the script tags or HTML comment on `/` for a leaked JSON config route (`/telemetry-config.json`).

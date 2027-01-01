@@ -1,3 +1,3 @@
-# Lab 33 Hint
+# Hint — Lab 33
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+Check `/robots.txt` or the HTML comment for the authorized crawler User-Agent string, then pass it with `curl -A`.

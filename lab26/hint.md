@@ -1,3 +1,3 @@
-# Lab 26 Hint
+# Hint — Lab 26
 
-> Request `http://127.0.0.1:8126/robots.txt` with `curl -i` and inspect any disallowed paths.
+Fetch `http://127.0.0.1:8126/.well-known/security.txt` to find the diagnostics URL `/internal-diag-026`.

@@ -1,3 +1,3 @@
-# Lab 18 Hint
+# Hint — Lab 18
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+Inspect the HTML comment and response headers on `/` — access to the management VLAN requires the `X-VLAN-ID: 99` HTTP header.

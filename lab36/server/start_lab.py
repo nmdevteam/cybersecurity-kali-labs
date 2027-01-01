@@ -5,59 +5,20 @@ HOST = "127.0.0.1"
 PORT = 8136
 FLAG = base64.b64decode(b"RkxBR3txazBVcTNsNkxCekFMSn0=").decode("utf-8")
 
-INDEX_HTML = """<!doctype html>
-<html><head><meta charset="utf-8"><title>Lab 36: WHOIS Metadata Web Server</title></head>
-<body>
-  <h1>WHOIS Metadata Web Server</h1>
-  <p>Staging portal active. No public links listed.</p>
-  <!-- TODO: remove staging crawler rules before launch -->
-</body></html>
-"""
-
-ROBOTS_TXT = """User-agent: *
-Disallow: /status
-Disallow: /staging-diag-036
-"""
-
-DIAG_HTML = f"""<!doctype html>
-<html><head><meta charset="utf-8"><title>Diagnostics</title></head>
-<body><h2>Diagnostics Console</h2><p>Verification Token: {FLAG}</p></body></html>
-"""
-
-class ReconHandler(BaseHTTPRequestHandler):
+class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        if self.path == "/":
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("X-Lab-Env", "staging-debug-VymzJIhW")
-            self.end_headers()
-            self.wfile.write(INDEX_HTML.encode("utf-8"))
-        elif self.path == "/robots.txt":
-            self.send_response(200)
-            self.send_header("Content-Type", "text/plain; charset=utf-8")
-            self.end_headers()
-            self.wfile.write(ROBOTS_TXT.encode("utf-8"))
-        elif self.path == "/status":
-            self.send_response(200)
-            self.send_header("Content-Type", "text/plain; charset=utf-8")
-            self.end_headers()
-            self.wfile.write(b"OK - check other disallowed paths\n")
-        elif self.path == "/staging-diag-036":
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.end_headers()
-            self.wfile.write(DIAG_HTML.encode("utf-8"))
+        if self.path == "/sitemap.xml":
+            self.send_response(200); self.send_header("Content-Type", "application/xml"); self.end_headers()
+            self.wfile.write(f'<?xml version="1.0"?><urlset><url><loc>http://127.0.0.1:8136/internal-diag-036</loc></url></urlset>'.encode("utf-8"))
+        elif self.path == "/internal-diag-036":
+            self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers()
+            self.wfile.write(f"<h2>Sitemap Entry</h2><p>Verification Token: <code>{FLAG}</code></p>".encode("utf-8"))
         else:
-            self.send_response(404)
-            self.end_headers()
-            self.wfile.write(b"Not Found\n")
-    def log_message(self, format, *args):
-        return
+            self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers()
+            self.wfile.write(f"<h1>WHOIS Metadata Web Server</h1><p>Nothing linked here. Try checking /sitemap.xml.</p>".encode("utf-8"))
+    def log_message(self, format, *args): return
 
 if __name__ == "__main__":
-    srv = HTTPServer((HOST, PORT), ReconHandler)
     print(f"Lab 36 listening on http://{HOST}:{PORT} — Ctrl+C to stop.")
-    try:
-        srv.serve_forever()
-    except KeyboardInterrupt:
-        print("\nLab stopped.")
+    try: HTTPServer((HOST, PORT), Handler).serve_forever()
+    except KeyboardInterrupt: print("\nLab stopped.")

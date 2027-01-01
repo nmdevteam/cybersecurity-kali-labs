@@ -1,3 +1,3 @@
-# Lab 118 Hint
+# Hint — Lab 118
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+Query `/api/items?status=open` and add `&internal=1` to include restricted action items.

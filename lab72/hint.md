@@ -1,3 +1,3 @@
-# Lab 72 Hint
+# Hint — Lab 72
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+Inspect the hidden input fields in the HTML form on `/`. Submit `POST /ticket` with `priority=escalation`.

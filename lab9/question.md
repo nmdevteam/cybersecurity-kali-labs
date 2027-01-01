@@ -7,7 +7,7 @@
 
 ## Setup & Execution on Kali Linux
 1. **Terminal 1:** `cd lab9 && python3 server/start_lab.py`
-2. **Browser / Terminal 2:** Visit `http://127.0.0.1:8509`, inspect the `/record?id=` parameter, and recover `FLAG{...}`.
+2. **Terminal 2 / Browser:** Inspect the `role` cookie at `http://127.0.0.1:8509` and escalate from `viewer` to `admin`.
 *(Skip reading `server/start_lab.py` until after solving.)*
 
 ## Challenge

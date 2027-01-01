@@ -7,7 +7,7 @@
 
 ## Setup & Execution on Kali Linux
 1. **Terminal 1:** `cd lab41 && python3 server/start_lab.py`
-2. **Browser / Terminal 2:** Visit `http://127.0.0.1:8541`, inspect the `/record?id=` parameter, and recover `FLAG{...}`.
+2. **Terminal 2:** Enumerate usernames via `http://127.0.0.1:8541/api/profiles` and fetch profile details from `/api/profile?user=`.
 *(Skip reading `server/start_lab.py` until after solving.)*
 
 ## Challenge

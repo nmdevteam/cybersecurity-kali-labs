@@ -1,3 +1,3 @@
-# Lab 111 Hint
+# Hint — Lab 111
 
-> Check `logs/audit.log` to locate the config file, then decode it: The flagged string is written backwards—try piping it through `rev`.
+Inspect `configs/export.conf` and decode the `hex` artifact (`xxd -r -p`).

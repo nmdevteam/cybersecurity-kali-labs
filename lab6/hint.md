@@ -1,3 +1,3 @@
-# Lab 6 Hint
+# Hint — Lab 6
 
-> Check `logs/audit.log` to locate the config file, then decode it: The flagged text is shifted alphabetically by 13 places (ROT13).
+Inspect `configs/export.conf` and decode the `rot13` artifact (`tr 'A-Za-z' 'N-ZA-Mn-za-m'`).

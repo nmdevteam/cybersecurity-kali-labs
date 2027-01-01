@@ -1,3 +1,3 @@
-# Lab 60 Hint
+# Hint — Lab 60
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+Send an `OPTIONS` request to `/api/patch-audit` to see allowed methods, then send the required `POST` request with `X-Audit-Confirm: true`.

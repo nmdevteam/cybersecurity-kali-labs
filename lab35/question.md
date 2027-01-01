@@ -7,7 +7,7 @@
 
 ## Setup & Execution on Kali Linux
 1. **Terminal 1:** `cd lab35 && python3 server/start_lab.py`
-2. **Terminal 2:** Enumerate active TCP listeners on `127.0.0.1`, identify the daemon port, and query it with `curl`.
+2. **Terminal 2:** Enumerate active TCP listeners on `127.0.0.1`, identify the daemon port, and query it (`curl -i` or `nc -nv`).
 *(Skip reading `server/start_lab.py` until after solving.)*
 
 ## Challenge

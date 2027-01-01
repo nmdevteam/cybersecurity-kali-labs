@@ -1,3 +1,3 @@
-# Lab 90 Hint
+# Hint — Lab 90
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+Decode the Base64 JSON `session` cookie (`{"user":"analyst","role":"read"}`), change `role` to `admin`, re-encode, and request `/inventory`.

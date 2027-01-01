@@ -1,3 +1,3 @@
-# Lab 31 Hint
+# Hint — Lab 31
 
-> Use `ss -tulpn` (or `netstat -tulpn`) in Terminal 2 to see which high TCP port `python3` opened on `127.0.0.1`, then `curl` it.
+Enumerate listening TCP ports with `ss -tlnp`, then connect to `127.0.0.1:18217` using `nc -nv`.

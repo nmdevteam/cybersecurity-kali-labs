@@ -7,7 +7,7 @@
 
 ## Setup & Execution on Kali Linux
 1. **Terminal 1:** `cd lab83 && python3 server/start_lab.py`
-2. **Browser / Terminal 2:** Visit `http://127.0.0.1:8583`, inspect the `/record?id=` parameter, and recover `FLAG{...}`.
+2. **Terminal 2:** Test `http://127.0.0.1:8583/search?q=debug` and inspect the reflected HTML comment.
 *(Skip reading `server/start_lab.py` until after solving.)*
 
 ## Challenge

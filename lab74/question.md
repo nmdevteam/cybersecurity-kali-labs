@@ -7,7 +7,7 @@
 
 ## Setup & Execution on Kali Linux
 1. **Terminal 1:** `cd lab74 && python3 server/start_lab.py`
-2. **Terminal 2 / Browser:** Investigate `http://127.0.0.1:8174` (headers, source, metadata routes) to recover `FLAG{...}`.
+2. **Terminal 2 / Browser:** Investigate `http://127.0.0.1:8174` (headers, HTML source, sitemap, or `/.well-known/`).
 *(Skip reading `server/start_lab.py` until after solving.)*
 
 ## Challenge

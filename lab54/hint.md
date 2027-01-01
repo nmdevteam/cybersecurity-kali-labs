@@ -1,3 +1,3 @@
-# Lab 54 Hint
+# Hint — Lab 54
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+Look at the HTML comment inside `/`. Try adding `?view=internal` to the URL `/advisory`.

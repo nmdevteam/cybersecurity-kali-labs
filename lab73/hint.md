@@ -1,3 +1,3 @@
-# Lab 73 Hint
+# Hint — Lab 73
 
-> Check `logs/audit.log` to locate the config file, then decode it: The flagged value is hexadecimal—convert it back to ASCII using `xxd -r -p` or Python.
+Inspect `configs/export.conf` and URL-decode the artifact using Python's `urllib.parse.unquote`.

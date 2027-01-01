@@ -1,28 +1,19 @@
-import base64
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import base64, socket
 
 HOST = "127.0.0.1"
 PORT = 18217
-TOKEN = base64.b64decode(b"RkxBR3tvSG5VQnJKaFpHNkg1b30=").decode("utf-8")
-
-class LabHandler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.send_response(200)
-        self.send_header("Content-Type", "text/plain; charset=utf-8")
-        self.end_headers()
-        body = (
-            "Internal Loopback Service — Relay Descriptor Local Service\n"
-            "Status: OK\n"
-            f"Diagnostic Token: {TOKEN}\n"
-        )
-        self.wfile.write(body.encode("utf-8"))
-    def log_message(self, format, *args):
-        return
+FLAG = base64.b64decode(b"RkxBR3tvSG5VQnJKaFpHNkg1b30=").decode("utf-8")
 
 if __name__ == "__main__":
-    srv = HTTPServer((HOST, PORT), LabHandler)
-    print(f"Lab 31 running on {HOST} (discover the listening port from Terminal 2). Ctrl+C to stop.")
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    s.bind((HOST, PORT))
+    s.listen(5)
+    print(f"Lab 31 raw TCP daemon on {HOST} (discover port in Terminal 2). Ctrl+C to stop.")
     try:
-        srv.serve_forever()
+        while True:
+            conn, _ = s.accept()
+            conn.sendall(f"TCP-DAEMON OK\r\nTOKEN: {FLAG}\r\n".encode("utf-8"))
+            conn.close()
     except KeyboardInterrupt:
         print("\nLab stopped.")

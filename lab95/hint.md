@@ -1,3 +1,3 @@
-# Lab 95 Hint
+# Hint — Lab 95
 
-> Check `logs/audit.log` to locate the config file, then decode it: The flagged string is written backwards—try piping it through `rev`.
+Inspect `configs/export.conf` and URL-decode the artifact using Python's `urllib.parse.unquote`.

@@ -1,3 +1,3 @@
-# Lab 88 Hint
+# Hint — Lab 88
 
-> Use `ss -tulpn` (or `netstat -tulpn`) in Terminal 2 to see which high TCP port `python3` opened on `127.0.0.1`, then `curl` it.
+Connect to `127.0.0.1:18616` with `nc` and decode the hexadecimal banner (`xxd -r -p`).

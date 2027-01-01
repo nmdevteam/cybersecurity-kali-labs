@@ -1,3 +1,3 @@
-# Lab 15 Hint
+# Hint — Lab 15
 
-> Check `logs/audit.log` to locate the config file, then decode it: The flagged string is written backwards—try piping it through `rev`.
+Inspect `configs/export.conf` and reverse the string (`rev`).

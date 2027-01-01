@@ -1,3 +1,3 @@
-# Lab 84 Hint
+# Hint — Lab 84
 
-> Request `http://127.0.0.1:8184/robots.txt` with `curl -i` and inspect any disallowed paths.
+Fetch `http://127.0.0.1:8184/.well-known/security.txt` to find the diagnostics URL `/internal-diag-084`.

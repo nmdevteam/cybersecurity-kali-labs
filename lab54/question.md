@@ -7,7 +7,7 @@
 
 ## Setup & Execution on Kali Linux
 1. **Terminal 1:** `cd lab54 && python3 server/start_lab.py`
-2. **Browser / Terminal 2:** Visit `http://127.0.0.1:8554`, inspect the `/record?id=` parameter, and recover `FLAG{...}`.
+2. **Terminal 2:** Inspect `http://127.0.0.1:8554` and switch the `view` query parameter to view the internal report.
 *(Skip reading `server/start_lab.py` until after solving.)*
 
 ## Challenge

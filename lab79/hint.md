@@ -1,3 +1,3 @@
-# Lab 79 Hint
+# Hint — Lab 79
 
-> Request `http://127.0.0.1:8179/robots.txt` with `curl -i` and inspect any disallowed paths.
+View the raw HTML source of `http://127.0.0.1:8179/` — an HTML comment reveals the hidden route (`/internal-diag-079`).

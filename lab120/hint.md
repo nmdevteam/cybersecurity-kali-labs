@@ -1,3 +1,3 @@
-# Lab 120 Hint
+# Hint — Lab 120
 
-> Check `logs/audit.log` to locate the config file, then decode it: The flagged value uses Base64 encoding—decode it locally with `base64 -d`.
+Inspect `configs/export.conf` and decode the `base64` artifact (`base64 -d`).

@@ -1,3 +1,3 @@
-# Lab 28 Hint
+# Hint — Lab 28
 
-> Request `http://127.0.0.1:8128/robots.txt` with `curl -i` and inspect any disallowed paths.
+Fetch `http://127.0.0.1:8128/sitemap.xml` to discover the hidden endpoint `/internal-diag-028`.

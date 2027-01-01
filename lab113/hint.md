@@ -1,3 +1,3 @@
-# Lab 113 Hint
+# Hint — Lab 113
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+On `/report?name=summary`, check the HTML comment for the internal post-mortem report name (`rca-internal`).

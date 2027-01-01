@@ -6,61 +6,22 @@ HOST = "127.0.0.1"
 PORT = 8576
 FLAG = base64.b64decode(b"RkxBR3tVN1cwalY2eDdoRDFKSn0=").decode("utf-8")
 
-RECORDS = {
-    "100": {"name": "System Auditor (Admin)", "role": "admin", "notes": f"Audit verification token: {FLAG}"},
-    "101": {"name": "Standard Analyst", "role": "analyst", "notes": "Assigned to Tier-1 monitoring (ref tK5lt4uq)."},
-    "105": {"name": "Dev Engineer", "role": "developer", "notes": "Working on local build scripts."},
-    "106": {"name": "QA Reviewer", "role": "qa", "notes": "Validating local lab configs."},
-}
-
-INDEX_HTML = """<!doctype html>
-<html><head><meta charset="utf-8"><title>Lab 76: Awareness Metrics Dashboard</title></head>
-<body>
-  <h1>Awareness Metrics Dashboard</h1>
-  <p>Signed in as: <strong>Standard Analyst (ID: 101)</strong></p>
-  <p><a href="/record?id=101">View My Record</a></p>
-</body></html>
-"""
-
-class PortalHandler(BaseHTTPRequestHandler):
+class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        parsed = urlparse(self.path)
-        if parsed.path == "/":
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.end_headers()
-            self.wfile.write(INDEX_HTML.encode("utf-8"))
-        elif parsed.path == "/record":
-            uid = parse_qs(parsed.query).get("id", [""])[0]
-            rec = RECORDS.get(uid)
-            if rec:
-                body = (
-                    f"<!doctype html><html><head><meta charset='utf-8'><title>Record {uid}</title></head>"
-                    f"<body><h2>Record (ID: {uid})</h2>"
-                    f"<p><strong>Name:</strong> {rec['name']}</p>"
-                    f"<p><strong>Role:</strong> {rec['role']}</p>"
-                    f"<p><strong>Notes:</strong> {rec['notes']}</p>"
-                    f"<p><a href='/'>Back</a></p></body></html>"
-                )
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.end_headers()
-                self.wfile.write(body.encode("utf-8"))
+        p = urlparse(self.path)
+        scope = parse_qs(p.query).get("scope", ["public"])[0]
+        if p.path == "/export":
+            self.send_response(200); self.send_header("Content-Type", "text/csv"); self.end_headers()
+            if scope == "all":
+                self.wfile.write(f"metric,value,token\nphish_sim,92%,{FLAG}\n".encode("utf-8"))
             else:
-                self.send_response(404)
-                self.end_headers()
-                self.wfile.write(b"Record not found.\n")
+                self.wfile.write(b"metric,value\nphish_sim,92%\n")
         else:
-            self.send_response(404)
-            self.end_headers()
-            self.wfile.write(b"Not Found\n")
-    def log_message(self, format, *args):
-        return
+            self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers()
+            self.wfile.write(f"<h1>Awareness Metrics Dashboard</h1><p><a href='/export?format=csv&scope=public'>Download Public CSV</a></p><!-- scope=all includes internal columns -->".encode("utf-8"))
+    def log_message(self, format, *args): return
 
 if __name__ == "__main__":
-    srv = HTTPServer((HOST, PORT), PortalHandler)
     print(f"Lab 76 listening on http://{HOST}:{PORT} — Ctrl+C to stop.")
-    try:
-        srv.serve_forever()
-    except KeyboardInterrupt:
-        print("\nLab stopped.")
+    try: HTTPServer((HOST, PORT), Handler).serve_forever()
+    except KeyboardInterrupt: print("\nLab stopped.")

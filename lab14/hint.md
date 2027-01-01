@@ -1,3 +1,3 @@
-# Lab 14 Hint
+# Hint — Lab 14
 
-> Request `http://127.0.0.1:8114/robots.txt` with `curl -i` and inspect any disallowed paths.
+View the raw HTML source of `http://127.0.0.1:8114/` — an HTML comment reveals the hidden route (`/internal-diag-014`).

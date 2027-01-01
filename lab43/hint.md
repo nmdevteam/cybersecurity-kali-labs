@@ -1,3 +1,3 @@
-# Lab 43 Hint
+# Hint — Lab 43
 
-> Check `logs/audit.log` to locate the config file, then decode it: The flagged string is written backwards—try piping it through `rev`.
+Inspect `configs/export.conf` and decode the `base64` artifact (`base64 -d`).

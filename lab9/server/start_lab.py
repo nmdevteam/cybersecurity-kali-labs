@@ -1,66 +1,32 @@
 import base64
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, urlparse
+from http.cookies import SimpleCookie
 
 HOST = "127.0.0.1"
 PORT = 8509
 FLAG = base64.b64decode(b"RkxBR3tIQzRkbm9ac3pDdFFPQ30=").decode("utf-8")
 
-RECORDS = {
-    "100": {"name": "System Auditor (Admin)", "role": "admin", "notes": f"Audit verification token: {FLAG}"},
-    "102": {"name": "Standard Analyst", "role": "analyst", "notes": "Assigned to Tier-1 monitoring (ref OlEJjDMO)."},
-    "105": {"name": "Dev Engineer", "role": "developer", "notes": "Working on local build scripts."},
-    "106": {"name": "QA Reviewer", "role": "qa", "notes": "Validating local lab configs."},
-}
-
-INDEX_HTML = """<!doctype html>
-<html><head><meta charset="utf-8"><title>Lab 9: Asset Criticality Web Portal</title></head>
-<body>
-  <h1>Asset Criticality Web Portal</h1>
-  <p>Signed in as: <strong>Standard Analyst (ID: 102)</strong></p>
-  <p><a href="/record?id=102">View My Record</a></p>
-</body></html>
-"""
-
-class PortalHandler(BaseHTTPRequestHandler):
+class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        parsed = urlparse(self.path)
-        if parsed.path == "/":
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.end_headers()
-            self.wfile.write(INDEX_HTML.encode("utf-8"))
-        elif parsed.path == "/record":
-            uid = parse_qs(parsed.query).get("id", [""])[0]
-            rec = RECORDS.get(uid)
-            if rec:
-                body = (
-                    f"<!doctype html><html><head><meta charset='utf-8'><title>Record {uid}</title></head>"
-                    f"<body><h2>Record (ID: {uid})</h2>"
-                    f"<p><strong>Name:</strong> {rec['name']}</p>"
-                    f"<p><strong>Role:</strong> {rec['role']}</p>"
-                    f"<p><strong>Notes:</strong> {rec['notes']}</p>"
-                    f"<p><a href='/'>Back</a></p></body></html>"
-                )
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.end_headers()
-                self.wfile.write(body.encode("utf-8"))
-            else:
-                self.send_response(404)
-                self.end_headers()
-                self.wfile.write(b"Record not found.\n")
+        cookie = SimpleCookie(self.headers.get("Cookie", ""))
+        raw_role = cookie["role"].value if "role" in cookie else "dmlld2Vy"
+        try:
+            role = base64.b64decode(raw_role).decode("utf-8").strip()
+        except Exception:
+            role = "viewer"
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        if "role" not in cookie:
+            self.send_header("Set-Cookie", "role=dmlld2Vy; Path=/")
+        self.end_headers()
+        if role == "admin":
+            body = f"<h1>Asset Criticality Web Portal</h1><p>Access Level: <strong>admin</strong></p><p>Asset Token: <code>{FLAG}</code></p>"
         else:
-            self.send_response(404)
-            self.end_headers()
-            self.wfile.write(b"Not Found\n")
-    def log_message(self, format, *args):
-        return
+            body = f"<h1>Asset Criticality Web Portal</h1><p>Access Level: <strong>{role}</strong> (read-only)</p><!-- role cookie is base64-encoded -->"
+        self.wfile.write(body.encode("utf-8"))
+    def log_message(self, format, *args): return
 
 if __name__ == "__main__":
-    srv = HTTPServer((HOST, PORT), PortalHandler)
     print(f"Lab 9 listening on http://{HOST}:{PORT} — Ctrl+C to stop.")
-    try:
-        srv.serve_forever()
-    except KeyboardInterrupt:
-        print("\nLab stopped.")
+    try: HTTPServer((HOST, PORT), Handler).serve_forever()
+    except KeyboardInterrupt: print("\nLab stopped.")

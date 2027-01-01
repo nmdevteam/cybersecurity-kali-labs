@@ -1,3 +1,3 @@
-# Lab 81 Hint
+# Hint — Lab 81
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+Inspect the default invoice response headers for a tenant hint, then request `/invoice?no=INV-1000` with `X-Tenant-Code: FIN-EXEC`.

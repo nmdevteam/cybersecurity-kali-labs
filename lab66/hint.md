@@ -1,3 +1,3 @@
-# Lab 66 Hint
+# Hint — Lab 66
 
-> Request `http://127.0.0.1:8166/robots.txt` with `curl -i` and inspect any disallowed paths.
+Run `curl -i http://127.0.0.1:8166/` and check the custom `X-Diagnostic-Token` HTTP response header.

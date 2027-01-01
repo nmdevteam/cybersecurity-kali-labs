@@ -1,3 +1,3 @@
-# Lab 38 Hint
+# Hint — Lab 38
 
-> Request `http://127.0.0.1:8138/robots.txt` with `curl -i` and inspect any disallowed paths.
+View the raw HTML source of `http://127.0.0.1:8138/` — an HTML comment reveals the hidden route (`/internal-diag-038`).
