@@ -446,7 +446,7 @@
     bindEvents();
 
     try {
-      const res = await fetch("data/labs.json", { cache: "no-cache" });
+      const res = await fetch("data/labs.json?v=20270101b", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = await res.json();
       allLabs = Array.isArray(payload.labs) ? payload.labs : [];

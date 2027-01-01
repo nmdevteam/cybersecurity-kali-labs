@@ -222,7 +222,7 @@
     initTheme();
     bindEvents();
     try {
-      const res = await fetch("data.json", { cache: "no-cache" });
+      const res = await fetch("data.json?v=20270101b", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = await res.json();
       allItems = Array.isArray(payload.items) ? payload.items : [];
