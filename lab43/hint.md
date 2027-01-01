@@ -1,3 +1,3 @@
-# Hint — Lab 43
+# Lab 43 Hint
 
-Inspect `configs/export.conf` and decode the `base64` artifact (`base64 -d`).
+> Run `nmap -sV -p 11430-11439 127.0.0.1`, then connect to the non-decoy port with `nc`.

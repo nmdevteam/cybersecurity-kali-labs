@@ -1,3 +1,3 @@
-# Hint — Lab 105
+# Lab 105 Hint
 
-Inspect the form on `/`. Submit a `POST /escalate` request with `tier=tier2`.
+> Use `grep CRITICAL logs/service.log` to extract the payload, then decode from hexadecimal.

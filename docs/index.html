@@ -230,14 +230,20 @@
             <option value="Advanced">Advanced</option>
           </select>
 
-          <select id="styleFilter" aria-label="Filter by lab style">
-            <option value="">All Styles</option>
-            <option value="fs">fs (Filesystem)</option>
-            <option value="recon_web">recon_web (Web Recon)</option>
-            <option value="crypto_fs">crypto_fs (Crypto / Forensics)</option>
-            <option value="webapp">webapp (Web App)</option>
-            <option value="nmap">nmap (Port Cluster)</option>
-            <option value="port">port (Loopback Daemon)</option>
+          <select id="styleFilter" aria-label="Filter by lab mechanic">
+            <option value="">All Mechanics (12)</option>
+            <option value="hidden_dotfile">hidden_dotfile</option>
+            <option value="loopback_port">loopback_port</option>
+            <option value="http_header">http_header</option>
+            <option value="html_comment">html_comment</option>
+            <option value="sitemap_xml">sitemap_xml</option>
+            <option value="cookie_header">cookie_header</option>
+            <option value="nmap_banners">nmap_banners</option>
+            <option value="param_lookup">param_lookup</option>
+            <option value="log_anomaly">log_anomaly</option>
+            <option value="encoded_artifact">encoded_artifact</option>
+            <option value="structured_query">structured_query</option>
+            <option value="chunk_reassembly">chunk_reassembly</option>
           </select>
 
           <select id="statusFilter" aria-label="Filter by completion status">
@@ -389,6 +395,6 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="assets/app.js?v=20270101b"></script>
+  <script src="assets/app.js?v=20270101c"></script>
 </body>
 </html>

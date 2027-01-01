@@ -1,3 +1,3 @@
-# Hint — Lab 51
+# Lab 51 Hint
 
-Enumerate listening TCP ports with `ss -tlnp`, then connect to `127.0.0.1:18357` using `nc -nv`.
+> Use `curl -I http://127.0.0.1:8251` to inspect custom `X-` headers; decode the value if it is in Base64.

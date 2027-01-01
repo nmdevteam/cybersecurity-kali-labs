@@ -1,20 +1,19 @@
-# Lab 25: Registry Export Note Review
+# Lab 25: Registry Export Inspection
 
 - **Module:** 03 — Intro To Windows And Linux
 - **Difficulty:** Beginner
-- **Lab Style:** `crypto_fs`
+- **Mechanic:** `hidden_dotfile`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
 1. `cd lab25`
-2. Inspect `notes/`, `logs/`, and `configs/export.conf` from your Kali terminal.
-3. Identify and decode the `hex` artifact to recover `FLAG{...}`.
+2. Search recursively for hidden dotfiles inside `old_conf/` and recover `FLAG{...}`.
 
-## Challenge
-Investigate this isolated **Registry Export Note Review** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
 `rm -rf lab25`

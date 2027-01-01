@@ -1,3 +1,3 @@
-# Hint — Lab 76
+# Lab 76 Hint
 
-Look at the export link on `/` (`/export?format=csv&scope=public`). Try changing `scope=public` to `scope=all`.
+> Fetch `/changelog` with `curl` (or View Source) to spot an HTML comment; decode if in ROT13.

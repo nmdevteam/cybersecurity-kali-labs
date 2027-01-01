@@ -1,3 +1,3 @@
-# Hint — Lab 17
+# Lab 17 Hint
 
-Find the listening loopback port with `ss -tlnp`, then inspect headers using `curl -i http://127.0.0.1:18119`.
+> Request `http://127.0.0.1:8617/sitemap.xml` and open the unlisted URL inside it.

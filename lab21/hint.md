@@ -1,3 +1,3 @@
-# Hint — Lab 21
+# Lab 21 Hint
 
-Inspect `configs/export.conf` and decode the `hex` artifact (`xxd -r -p`).
+> Use `grep CRITICAL logs/service.log` to extract the payload, then decode from ASCII decimal codes.

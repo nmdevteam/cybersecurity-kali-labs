@@ -1,3 +1,3 @@
-# Hint — Lab 8
+# Lab 8 Hint
 
-Enumerate listening TCP ports with `ss -tlnp`, then connect to `127.0.0.1:18056` using `nc -nv`.
+> Try modifying the numeric `ref` parameter in `/ticket?ref=` to a lower identifier (e.g., `1001`).

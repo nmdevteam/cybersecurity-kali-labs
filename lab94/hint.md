@@ -1,3 +1,3 @@
-# Hint — Lab 94
+# Lab 94 Hint
 
-Run `curl -i http://127.0.0.1:8194/` and check the custom `X-Diagnostic-Token` HTTP response header.
+> The `token` value is Base64-encoded first, and the decoded result is shifted with ROT13.

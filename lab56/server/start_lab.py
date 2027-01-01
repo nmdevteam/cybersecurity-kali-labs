@@ -1,33 +1,29 @@
 import base64
-import socket
-import threading
-
-HOST = "127.0.0.1"
-FLAG = base64.b64decode(b"RkxBR3tQb2xuU0U5TVZ3aHBQY30=").decode("utf-8")
-
-def serve(port, data):
-    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    s.bind((HOST, port))
-    s.listen(5)
-    while True:
-        try:
-            conn, _ = s.accept()
-            conn.sendall(data)
-            conn.close()
-        except OSError:
-            break
-
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs, urlparse
+HOST, PORT = "127.0.0.1", 9056
+FLAG = base64.b64decode(b"RkxBR3tQZ01uV01yMUhMS2V4WX0=").decode()
+DATA = {
+    "10": f"Admin Audit Record — Token: {FLAG}",
+    "14": "Standard User Record (ref TpRzIpGb)",
+}
+class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        u = urlparse(self.path)
+        if u.path == "/report":
+            k = parse_qs(u.query).get("doc", [""])[0]
+            msg = DATA.get(k, "Record not found")
+            self.send_response(200 if k in DATA else 404)
+            self.send_header("Content-Type", "text/plain")
+            self.end_headers()
+            self.wfile.write((msg + "\n").encode())
+        else:
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html")
+            self.end_headers()
+            self.wfile.write(b"<h1>Module Metadata Review</h1><a href='/report?doc=14'>View My Entry</a>")
+    def log_message(self, *a): return
 if __name__ == "__main__":
-    services = [
-        (10561, b"Echo-Health/1.0 READY (decoy)\r\n"),
-        (10562, b"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nServer: StaticProbe/2.0\r\n\r\nStatus: GREEN\r\n"),
-        (10563, f"LabSync-056/0.9.4 DIAGNOSTIC\r\nRECOVERY_FLAG: {FLAG}\r\n".encode("utf-8")),
-    ]
-    for port, payload in services:
-        threading.Thread(target=serve, args=(port, payload), daemon=True).start()
-    print("Lab 56 running 3 TCP services on 127.0.0.1 (ports 10560-10569). Ctrl+C to stop.")
-    try:
-        threading.Event().wait()
-    except KeyboardInterrupt:
-        print("\nLab stopped.")
+    print(f"Lab 56 on http://{HOST}:{PORT} — Ctrl+C to stop.")
+    try: HTTPServer((HOST, PORT), H).serve_forever()
+    except KeyboardInterrupt: pass

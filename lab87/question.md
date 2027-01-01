@@ -1,20 +1,19 @@
-# Lab 87: Base64 Config Recovery Lab
+# Lab 87: Base64 Config Recovery
 
 - **Module:** 11 — Cryptography and Encryption for Security
 - **Difficulty:** Intermediate-Advanced
-- **Lab Style:** `crypto_fs`
+- **Mechanic:** `http_header`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
-1. `cd lab87`
-2. Inspect `notes/`, `logs/`, and `configs/export.conf` from your Kali terminal.
-3. Identify and decode the `base64` artifact to recover `FLAG{...}`.
+1. **Terminal 1:** `cd lab87 && python3 server/start_lab.py`
+2. **Terminal 2:** Inspect `http://127.0.0.1:8287` including HTTP response headers.
 
-## Challenge
-Investigate this isolated **Base64 Config Recovery Lab** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
-`rm -rf lab87`
+Press `Ctrl+C` in Terminal 1, then `rm -rf lab87`.

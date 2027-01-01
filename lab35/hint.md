@@ -1,3 +1,3 @@
-# Hint — Lab 35
+# Lab 35 Hint
 
-Find the listening loopback port with `ss -tlnp`, then inspect headers using `curl -i http://127.0.0.1:18245`.
+> Filter `data/audit.json` for `flagged` or `critical` using `grep` or `jq`.

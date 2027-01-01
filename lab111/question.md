@@ -1,20 +1,19 @@
-# Lab 111: EDR Process Telemetry Pack
+# Lab 111: EDR Telemetry Snapshot
 
 - **Module:** 13 — Introduction to Security Operations Centers (SOCs)
 - **Difficulty:** Advanced
-- **Lab Style:** `crypto_fs`
+- **Mechanic:** `http_header`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
-1. `cd lab111`
-2. Inspect `notes/`, `logs/`, and `configs/export.conf` from your Kali terminal.
-3. Identify and decode the `hex` artifact to recover `FLAG{...}`.
+1. **Terminal 1:** `cd lab111 && python3 server/start_lab.py`
+2. **Terminal 2:** Inspect `http://127.0.0.1:8311` including HTTP response headers.
 
-## Challenge
-Investigate this isolated **EDR Process Telemetry Pack** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
-`rm -rf lab111`
+Press `Ctrl+C` in Terminal 1, then `rm -rf lab111`.

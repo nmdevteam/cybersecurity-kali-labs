@@ -1,3 +1,3 @@
-# Hint — Lab 33
+# Lab 33 Hint
 
-Check `/robots.txt` or the HTML comment for the authorized crawler User-Agent string, then pass it with `curl -A`.
+> Use `grep CRITICAL logs/service.log` to extract the payload, then decode from hexadecimal.

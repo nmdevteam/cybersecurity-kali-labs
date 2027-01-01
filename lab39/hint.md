@@ -1,3 +1,3 @@
-# Hint — Lab 39
+# Lab 39 Hint
 
-Run `curl -i http://127.0.0.1:8139/` and check the custom `X-Diagnostic-Token` HTTP response header.
+> Use `curl -I http://127.0.0.1:8239` to inspect custom `X-` headers; decode the value if it is in reversed text.

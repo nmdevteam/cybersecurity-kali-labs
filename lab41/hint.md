@@ -1,3 +1,3 @@
-# Hint — Lab 41
+# Lab 41 Hint
 
-Query `/api/profiles` to enumerate usernames, then call `/api/profile?user=netops-lead` to inspect the full JSON note.
+> Request `http://127.0.0.1:8641/sitemap.xml` and open the unlisted URL inside it.

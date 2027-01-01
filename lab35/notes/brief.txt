@@ -1,3 +1,0 @@
-Lab 35: Hidden Service Metadata Port
-An internal diagnostic daemon restarted on a non-standard
-loopback port (127.0.0.1). Discover the listening port and query it.

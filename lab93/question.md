@@ -1,20 +1,19 @@
-# Lab 93: Signature Check Log Folder
+# Lab 93: Digital Signature Verify Log
 
 - **Module:** 11 — Cryptography and Encryption for Security
 - **Difficulty:** Intermediate-Advanced
-- **Lab Style:** `fs`
+- **Mechanic:** `log_anomaly`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
 1. `cd lab93`
-2. Inspect `notes/`, `logs/`, and `backups/` — including hidden entries.
-3. Locate and read the hidden artifact file to recover `FLAG{...}`.
+2. Filter `logs/service.log` to isolate the single anomalous log line.
 
-## Challenge
-Investigate this isolated **Signature Check Log Folder** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
 `rm -rf lab93`

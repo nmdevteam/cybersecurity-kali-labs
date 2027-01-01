@@ -1,4 +1,0 @@
-Target URL: http://127.0.0.1:8184
-Topic: CSRF Form Metadata Review
-Inspect HTML comments, HTTP headers, and standard metadata paths
-(such as /robots.txt) to locate the hidden route and recover the flag.

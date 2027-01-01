@@ -1,3 +1,3 @@
 # Lab 110 Hint
 
-> Check `logs/system.log` first, then list hidden files recursively inside `backups/` using `ls -la` or `find`.
+> Check listening sockets with `ss -tulpn` in Terminal 2 to find the port opened by `python3`, then run `curl http://127.0.0.1:<port>`.

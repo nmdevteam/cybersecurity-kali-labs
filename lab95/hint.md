@@ -1,3 +1,3 @@
-# Hint — Lab 95
+# Lab 95 Hint
 
-Inspect `configs/export.conf` and URL-decode the artifact using Python's `urllib.parse.unquote`.
+> Filter `data/audit.json` for `flagged` or `critical` using `grep` or `jq`.

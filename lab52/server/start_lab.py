@@ -1,33 +1,18 @@
 import base64
-import socket
-import threading
-
-HOST = "127.0.0.1"
-FLAG = base64.b64decode(b"RkxBR3t2cERFS1pLSlN6SzJDSn0=").decode("utf-8")
-
-def serve(port, data):
-    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    s.bind((HOST, port))
-    s.listen(5)
-    while True:
-        try:
-            conn, _ = s.accept()
-            conn.sendall(data)
-            conn.close()
-        except OSError:
-            break
-
+from http.server import BaseHTTPRequestHandler, HTTPServer
+HOST, PORT = "127.0.0.1", 8452
+VAL = base64.b64decode(b"U1lOVHtTTU5tTU8xQmthYmVpY30=").decode()
+class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html")
+        self.end_headers()
+        if self.path == "/help":
+            self.wfile.write(f"<html><body><h2>Notes</h2><p>Public summary.</p><!-- artifact (ROT13): {VAL} --></body></html>".encode())
+        else:
+            self.wfile.write(b"<html><body><h1>SNMP MIB Walk Inspection</h1><a href='/help'>Read Documentation</a></body></html>")
+    def log_message(self, *a): return
 if __name__ == "__main__":
-    services = [
-        (10521, b"Echo-Health/1.0 READY (decoy)\r\n"),
-        (10522, b"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nServer: StaticProbe/2.0\r\n\r\nStatus: GREEN\r\n"),
-        (10523, f"LabSync-052/0.9.4 DIAGNOSTIC\r\nRECOVERY_FLAG: {FLAG}\r\n".encode("utf-8")),
-    ]
-    for port, payload in services:
-        threading.Thread(target=serve, args=(port, payload), daemon=True).start()
-    print("Lab 52 running 3 TCP services on 127.0.0.1 (ports 10520-10529). Ctrl+C to stop.")
-    try:
-        threading.Event().wait()
-    except KeyboardInterrupt:
-        print("\nLab stopped.")
+    print(f"Lab 52 on http://{HOST}:{PORT} — Ctrl+C to stop.")
+    try: HTTPServer((HOST, PORT), H).serve_forever()
+    except KeyboardInterrupt: pass

@@ -1,20 +1,19 @@
-# Lab 31: Relay Descriptor Local Service
+# Lab 31: Tor Relay Descriptor Metadata
 
 - **Module:** 04 — Exploring DarkWeb
 - **Difficulty:** Beginner
-- **Lab Style:** `port`
+- **Mechanic:** `nmap_banners`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
 1. **Terminal 1:** `cd lab31 && python3 server/start_lab.py`
-2. **Terminal 2:** Enumerate active TCP listeners on `127.0.0.1`, identify the daemon port, and query it (`curl -i` or `nc -nv`).
-*(Skip reading `server/start_lab.py` until after solving.)*
+2. **Terminal 2:** Scan `127.0.0.1` ports `11310-11319` with Nmap and inspect the real service banner.
 
-## Challenge
-Investigate this isolated **Relay Descriptor Local Service** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
 Press `Ctrl+C` in Terminal 1, then `rm -rf lab31`.

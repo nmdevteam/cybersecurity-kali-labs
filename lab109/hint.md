@@ -1,3 +1,3 @@
 # Lab 109 Hint
 
-> Run `nmap -sV -p 11090-11099 127.0.0.1` and connect directly to the non-decoy service using `nc`.
+> Use `find backups/ -name '.*' -type f` to locate the dotfile, then decode if it uses ASCII decimal codes.

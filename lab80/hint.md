@@ -1,3 +1,3 @@
 # Lab 80 Hint
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+> Try modifying the numeric `code` parameter in `/asset?code=` to a lower identifier (e.g., `200`).

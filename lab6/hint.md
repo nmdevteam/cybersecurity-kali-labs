@@ -1,3 +1,3 @@
-# Hint — Lab 6
+# Lab 6 Hint
 
-Inspect `configs/export.conf` and decode the `rot13` artifact (`tr 'A-Za-z' 'N-ZA-Mn-za-m'`).
+> Run `curl -i http://127.0.0.1:8806`, copy the `session_audit` cookie value, and Base64-decode it.

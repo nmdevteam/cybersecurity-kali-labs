@@ -1,20 +1,19 @@
-# Lab 95: URL-Encoded Query Parameter
+# Lab 95: URL-Encoded Query String
 
 - **Module:** 11 — Cryptography and Encryption for Security
 - **Difficulty:** Intermediate-Advanced
-- **Lab Style:** `crypto_fs`
+- **Mechanic:** `structured_query`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
 1. `cd lab95`
-2. Inspect `notes/`, `logs/`, and `configs/export.conf` from your Kali terminal.
-3. Identify and decode the `url` artifact to recover `FLAG{...}`.
+2. Query `data/audit.json` to locate the `flagged` / `critical` record.
 
-## Challenge
-Investigate this isolated **URL-Encoded Query Parameter** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
 `rm -rf lab95`

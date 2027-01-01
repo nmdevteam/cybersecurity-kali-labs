@@ -1,0 +1,2 @@
+Lab 49: Hidden Daemon TCP Responder
+Check all directories including hidden entries under var_dump/.

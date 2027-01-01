@@ -1,3 +1,3 @@
 # Lab 3 Hint
 
-> Request `http://127.0.0.1:8103/robots.txt` with `curl -i` and inspect any disallowed paths.
+> Use `curl -I http://127.0.0.1:8203` to inspect custom `X-` headers; decode the value if it is in Base64.

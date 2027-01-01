@@ -1,38 +1,26 @@
-import base64, json
+import base64
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, urlparse
-
-HOST = "127.0.0.1"
-PORT = 8541
-FLAG = base64.b64decode(b"RkxBR3ttV1ZiV0RPNm5KWUw1UH0=").decode("utf-8")
-
-PROFILES = {
-    "jdoe": {"name": "Jane Doe", "dept": "Support", "note": "Public directory entry."},
-    "netops-lead": {"name": "Ops Lead", "dept": "NetOps", "note": f"Verification Token: {FLAG}"},
-}
-
-class Handler(BaseHTTPRequestHandler):
+HOST, PORT = "127.0.0.1", 8641
+FLAG = base64.b64decode(b"RkxBR3trZms5T0IzSmtoUTU0ZX0=").decode()
+class H(BaseHTTPRequestHandler):
     def do_GET(self):
-        p = urlparse(self.path)
-        if p.path == "/":
-            self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers()
-            self.wfile.write(b"<h1>OSINT Profile Portal</h1><p>Directory API: <a href='/api/profiles'>/api/profiles</a></p>")
-        elif p.path == "/api/profiles":
-            self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers()
-            self.wfile.write(json.dumps({"users": list(PROFILES.keys()), "detail_endpoint": "/api/profile?user=<name>"}).encode("utf-8"))
-        elif p.path == "/api/profile":
-            u = parse_qs(p.query).get("user", [""])[0]
-            data = PROFILES.get(u)
-            if data:
-                self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers()
-                self.wfile.write(json.dumps(data).encode("utf-8"))
-            else:
-                self.send_response(404); self.end_headers()
+        if self.path == "/sitemap.xml":
+            self.send_response(200)
+            self.send_header("Content-Type", "application/xml")
+            self.end_headers()
+            self.wfile.write(b"<?xml version='1.0'?><urlset><url><loc>http://127.0.0.1:8641/</loc></url><url><loc>http://127.0.0.1:8641/audit-41</loc></url></urlset>")
+        elif self.path == "/audit-41":
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
+            self.end_headers()
+            self.wfile.write(f"Hidden Sitemap Route\nToken: {FLAG}\n".encode())
         else:
-            self.send_response(404); self.end_headers()
-    def log_message(self, format, *args): return
-
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html")
+            self.end_headers()
+            self.wfile.write(b"<h1>OSINT Handle Correlation</h1><p>Check standard XML crawler metadata files.</p>")
+    def log_message(self, *a): return
 if __name__ == "__main__":
-    print(f"Lab 41 listening on http://{HOST}:{PORT} — Ctrl+C to stop.")
-    try: HTTPServer((HOST, PORT), Handler).serve_forever()
-    except KeyboardInterrupt: print("\nLab stopped.")
+    print(f"Lab 41 on http://{HOST}:{PORT} — Ctrl+C to stop.")
+    try: HTTPServer((HOST, PORT), H).serve_forever()
+    except KeyboardInterrupt: pass

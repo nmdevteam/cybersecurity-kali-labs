@@ -1,33 +1,26 @@
 import base64
-import socket
-import threading
-
-HOST = "127.0.0.1"
-FLAG = base64.b64decode(b"RkxBR3trcUNuVTRBRmJZaEZBM30=").decode("utf-8")
-
-def serve(port, data):
-    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    s.bind((HOST, port))
-    s.listen(5)
-    while True:
-        try:
-            conn, _ = s.accept()
-            conn.sendall(data)
-            conn.close()
-        except OSError:
-            break
-
+from http.server import BaseHTTPRequestHandler, HTTPServer
+HOST, PORT = "127.0.0.1", 8653
+FLAG = base64.b64decode(b"RkxBR3tXRnNWM0lGWlBHUTdWdX0=").decode()
+class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == "/sitemap.xml":
+            self.send_response(200)
+            self.send_header("Content-Type", "application/xml")
+            self.end_headers()
+            self.wfile.write(b"<?xml version='1.0'?><urlset><url><loc>http://127.0.0.1:8653/</loc></url><url><loc>http://127.0.0.1:8653/preview-53</loc></url></urlset>")
+        elif self.path == "/preview-53":
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
+            self.end_headers()
+            self.wfile.write(f"Hidden Sitemap Route\nToken: {FLAG}\n".encode())
+        else:
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html")
+            self.end_headers()
+            self.wfile.write(b"<h1>Active Host Sweep Summary</h1><p>Check standard XML crawler metadata files.</p>")
+    def log_message(self, *a): return
 if __name__ == "__main__":
-    services = [
-        (10531, b"Echo-Health/1.0 READY (decoy)\r\n"),
-        (10532, b"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nServer: StaticProbe/2.0\r\n\r\nStatus: GREEN\r\n"),
-        (10533, f"LabSync-053/0.9.4 DIAGNOSTIC\r\nRECOVERY_FLAG: {FLAG}\r\n".encode("utf-8")),
-    ]
-    for port, payload in services:
-        threading.Thread(target=serve, args=(port, payload), daemon=True).start()
-    print("Lab 53 running 3 TCP services on 127.0.0.1 (ports 10530-10539). Ctrl+C to stop.")
-    try:
-        threading.Event().wait()
-    except KeyboardInterrupt:
-        print("\nLab stopped.")
+    print(f"Lab 53 on http://{HOST}:{PORT} — Ctrl+C to stop.")
+    try: HTTPServer((HOST, PORT), H).serve_forever()
+    except KeyboardInterrupt: pass

@@ -1,20 +1,19 @@
-# Lab 43: Email Header Forensics Pack
+# Lab 43: Email Header Metadata Recon
 
 - **Module:** 05 — In-Depth Footprinting and Reconnaissance
 - **Difficulty:** Beginner-Intermediate
-- **Lab Style:** `crypto_fs`
+- **Mechanic:** `nmap_banners`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
-1. `cd lab43`
-2. Inspect `notes/`, `logs/`, and `configs/export.conf` from your Kali terminal.
-3. Identify and decode the `base64` artifact to recover `FLAG{...}`.
+1. **Terminal 1:** `cd lab43 && python3 server/start_lab.py`
+2. **Terminal 2:** Scan `127.0.0.1` ports `11430-11439` with Nmap and inspect the real service banner.
 
-## Challenge
-Investigate this isolated **Email Header Forensics Pack** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
-`rm -rf lab43`
+Press `Ctrl+C` in Terminal 1, then `rm -rf lab43`.

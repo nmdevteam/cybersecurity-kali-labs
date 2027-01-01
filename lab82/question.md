@@ -1,20 +1,19 @@
-# Lab 82: Cookie Attribute Audit Server
+# Lab 82: Cookie Attribute Audit
 
 - **Module:** 10 — Web Application Security Testing
 - **Difficulty:** Intermediate-Advanced
-- **Lab Style:** `recon_web`
+- **Mechanic:** `encoded_artifact`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
-1. **Terminal 1:** `cd lab82 && python3 server/start_lab.py`
-2. **Terminal 2 / Browser:** Investigate `http://127.0.0.1:8182` (headers, HTML source, sitemap, or `/.well-known/`).
-*(Skip reading `server/start_lab.py` until after solving.)*
+1. `cd lab82`
+2. Inspect `configs/vault.ini` and reverse the two-step encoding.
 
-## Challenge
-Investigate this isolated **Cookie Attribute Audit Server** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
-Press `Ctrl+C` in Terminal 1, then `rm -rf lab82`.
+`rm -rf lab82`

@@ -1,0 +1,2 @@
+Lab 1: CIA Triad Incident Triage
+Check all directories including hidden entries under old_conf/.

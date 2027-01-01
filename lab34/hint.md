@@ -1,3 +1,3 @@
-# Hint — Lab 34
+# Lab 34 Hint
 
-Inspect `configs/export.conf` and decode the `rot13` artifact (`tr 'A-Za-z' 'N-ZA-Mn-za-m'`).
+> The `token` value is Base64-encoded first, and the decoded result is shifted with ROT13.

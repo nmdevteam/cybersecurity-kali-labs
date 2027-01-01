@@ -1,20 +1,19 @@
-# Lab 110: Shift Handover Hidden Notes
+# Lab 110: Shift Handover Review
 
 - **Module:** 13 — Introduction to Security Operations Centers (SOCs)
 - **Difficulty:** Advanced
-- **Lab Style:** `fs`
+- **Mechanic:** `loopback_port`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
-1. `cd lab110`
-2. Inspect `notes/`, `logs/`, and `backups/` — including hidden entries.
-3. Locate and read the hidden artifact file to recover `FLAG{...}`.
+1. **Terminal 1:** `cd lab110 && python3 server/start_lab.py`
+2. **Terminal 2:** Find the open TCP port on `127.0.0.1` and query it.
 
-## Challenge
-Investigate this isolated **Shift Handover Hidden Notes** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
-`rm -rf lab110`
+Press `Ctrl+C` in Terminal 1, then `rm -rf lab110`.

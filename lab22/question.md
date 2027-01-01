@@ -1,20 +1,19 @@
-# Lab 22: Environment Snapshot Service
+# Lab 22: Environment Variable Snapshot
 
 - **Module:** 03 — Intro To Windows And Linux
 - **Difficulty:** Beginner
-- **Lab Style:** `port`
+- **Mechanic:** `encoded_artifact`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
-1. **Terminal 1:** `cd lab22 && python3 server/start_lab.py`
-2. **Terminal 2:** Enumerate active TCP listeners on `127.0.0.1`, identify the daemon port, and query it with `curl`.
-*(Skip reading `server/start_lab.py` until after solving.)*
+1. `cd lab22`
+2. Inspect `configs/vault.ini` and reverse the two-step encoding.
 
-## Challenge
-Investigate this isolated **Environment Snapshot Service** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
-Press `Ctrl+C` in Terminal 1, then `rm -rf lab22`.
+`rm -rf lab22`

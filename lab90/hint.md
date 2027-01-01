@@ -1,3 +1,3 @@
-# Hint — Lab 90
+# Lab 90 Hint
 
-Decode the Base64 JSON `session` cookie (`{"user":"analyst","role":"read"}`), change `role` to `admin`, re-encode, and request `/inventory`.
+> Run `curl -i http://127.0.0.1:8890`, copy the `diag_cookie` cookie value, and Base64-decode it.

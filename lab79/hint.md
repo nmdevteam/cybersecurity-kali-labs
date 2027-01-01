@@ -1,3 +1,3 @@
-# Hint — Lab 79
+# Lab 79 Hint
 
-View the raw HTML source of `http://127.0.0.1:8179/` — an HTML comment reveals the hidden route (`/internal-diag-079`).
+> Run `nmap -sV -p 11790-11799 127.0.0.1`, then connect to the non-decoy port with `nc`.

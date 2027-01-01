@@ -1,20 +1,19 @@
-# Lab 5: Ethical Hacking Portal Access
+# Lab 5: Ethical Hacking Lifecycle Check
 
 - **Module:** 01 — Fundamentals of Ethical Hacking: Principles and Practices
 - **Difficulty:** Beginner
-- **Lab Style:** `webapp`
+- **Mechanic:** `sitemap_xml`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
 1. **Terminal 1:** `cd lab5 && python3 server/start_lab.py`
-2. **Browser / Terminal 2:** Visit `http://127.0.0.1:8505`, inspect the `/record?id=` parameter, and recover `FLAG{...}`.
-*(Skip reading `server/start_lab.py` until after solving.)*
+2. **Terminal 2:** Enumerate XML site metadata on `http://127.0.0.1:8605` and visit any unlisted routes.
 
-## Challenge
-Investigate this isolated **Ethical Hacking Portal Access** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
 Press `Ctrl+C` in Terminal 1, then `rm -rf lab5`.

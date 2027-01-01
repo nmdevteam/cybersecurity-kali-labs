@@ -1,3 +1,3 @@
-# Hint — Lab 101
+# Lab 101 Hint
 
-Check the HTML source on `/` for the trusted gateway header name and value (`X-Internal-Gateway: egress-gw-01`).
+> Request `http://127.0.0.1:8701/sitemap.xml` and open the unlisted URL inside it.

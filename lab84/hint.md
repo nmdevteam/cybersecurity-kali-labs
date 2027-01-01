@@ -1,3 +1,3 @@
-# Hint — Lab 84
+# Lab 84 Hint
 
-Fetch `http://127.0.0.1:8184/.well-known/security.txt` to find the diagnostics URL `/internal-diag-084`.
+> Use `grep -h '^seq=' captures/*.txt | sort` and concatenate the `data=` segments in order.

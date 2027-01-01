@@ -1,3 +1,3 @@
-# Hint — Lab 87
+# Lab 87 Hint
 
-Inspect `configs/export.conf` and decode the `base64` artifact (`base64 -d`).
+> Use `curl -I http://127.0.0.1:8287` to inspect custom `X-` headers; decode the value if it is in reversed text.

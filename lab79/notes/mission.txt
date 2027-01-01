@@ -1,4 +1,0 @@
-Target URL: http://127.0.0.1:8179
-Topic: OWASP Checklist Local App
-Inspect HTML comments, HTTP headers, and standard metadata paths
-(such as /robots.txt) to locate the hidden route and recover the flag.

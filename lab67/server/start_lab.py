@@ -1,33 +1,20 @@
-import base64
-import socket
-import threading
-
+import base64, socket, threading
 HOST = "127.0.0.1"
-FLAG = base64.b64decode(b"RkxBR3sxenNkUXpyRVZIU1JNNn0=").decode("utf-8")
-
-def serve(port, data):
-    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    s.bind((HOST, port))
-    s.listen(5)
+FLAG = base64.b64decode(b"RkxBR3txQk9EWXZkTmYzS0hkMn0=").decode()
+def srv(p, b):
+    s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    s.bind((HOST, p)); s.listen(5)
     while True:
-        try:
-            conn, _ = s.accept()
-            conn.sendall(data)
-            conn.close()
-        except OSError:
-            break
-
+        try: c, _ = s.accept(); c.sendall(b); c.close()
+        except OSError: break
 if __name__ == "__main__":
-    services = [
-        (10671, b"Echo-Health/1.0 READY (decoy)\r\n"),
-        (10672, b"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nServer: StaticProbe/2.0\r\n\r\nStatus: GREEN\r\n"),
-        (10673, f"LabSync-067/0.9.4 DIAGNOSTIC\r\nRECOVERY_FLAG: {FLAG}\r\n".encode("utf-8")),
+    items = [
+        (11673, b"HealthPing/1.0 OK (decoy)\r\n"),
+        (11675, b"HTTP/1.1 200 OK\r\nServer: StaticWeb/1.2\r\n\r\nDecoy\r\n"),
+        (11671, b"EchoNode/0.4 IDLE\r\n"),
+        (11677, f"CustomSync-67/2.1\r\nFLAG: {FLAG}\r\n".encode()),
     ]
-    for port, payload in services:
-        threading.Thread(target=serve, args=(port, payload), daemon=True).start()
-    print("Lab 67 running 3 TCP services on 127.0.0.1 (ports 10670-10679). Ctrl+C to stop.")
-    try:
-        threading.Event().wait()
-    except KeyboardInterrupt:
-        print("\nLab stopped.")
+    for p, b in items: threading.Thread(target=srv, args=(p, b), daemon=True).start()
+    print("Lab 67 serving 4 TCP ports on 127.0.0.1 (11670-11679). Ctrl+C to stop.")
+    try: threading.Event().wait()
+    except KeyboardInterrupt: pass

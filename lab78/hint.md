@@ -1,3 +1,3 @@
-# Hint — Lab 78
+# Lab 78 Hint
 
-Run `curl -i http://127.0.0.1:8178/` and check the custom `X-Diagnostic-Token` HTTP response header.
+> Run `curl -i http://127.0.0.1:8878`, copy the `session_audit` cookie value, and Base64-decode it.

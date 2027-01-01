@@ -1,3 +1,3 @@
-# Hint — Lab 83
+# Lab 83 Hint
 
-Pass `?q=debug` to `/search` to inspect the reflected diagnostic comment and reveal the hidden endpoint `/debug-trace`.
+> Filter `data/audit.csv` for `flagged` or `critical` using `grep` or `jq`.

@@ -1,3 +1,3 @@
-# Hint — Lab 86
+# Lab 86 Hint
 
-Fetch `http://127.0.0.1:8186/sitemap.xml` to discover the hidden endpoint `/internal-diag-086`.
+> Check listening sockets with `ss -tulpn` in Terminal 2 to find the port opened by `python3`, then run `curl http://127.0.0.1:<port>`.

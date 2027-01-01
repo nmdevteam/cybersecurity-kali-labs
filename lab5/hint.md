@@ -1,3 +1,3 @@
 # Lab 5 Hint
 
-> Look at the numeric `id=` query parameter in the URL—test lower privileged IDs like `100`.
+> Request `http://127.0.0.1:8605/sitemap.xml` and open the unlisted URL inside it.

@@ -1,21 +1,17 @@
 import base64
 from http.server import BaseHTTPRequestHandler, HTTPServer
-
-HOST = "127.0.0.1"
-PORT = 8139
-FLAG = base64.b64decode(b"RkxBR3tyQVFjTXNtTmJEUHFwen0=").decode("utf-8")
-
-class Handler(BaseHTTPRequestHandler):
+HOST, PORT = "127.0.0.1", 8239
+HDR = base64.b64decode(b"fTBLUTF6MnBiMEpPM2JCe0dBTEY=").decode()
+class H(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
         self.send_header("Content-Type", "text/html")
-        self.send_header("X-Security-Audit", "deprecated-tls-mode")
-        self.send_header("X-Diagnostic-Token", FLAG)
+        self.send_header("X-Audit-Marker", HDR)
+        self.send_header("X-Build-Mode", "internal")
         self.end_headers()
-        self.wfile.write(f"<h1>Custom HTTP Header Leak Lab</h1><p>Inspect HTTP response headers carefully.</p>".encode("utf-8"))
-    def log_message(self, format, *args): return
-
+        self.wfile.write(b"<h1>Custom HTTP Header Leak</h1><p>Nothing suspicious in the page body.</p>")
+    def log_message(self, *a): return
 if __name__ == "__main__":
-    print(f"Lab 39 listening on http://{HOST}:{PORT} — Ctrl+C to stop.")
-    try: HTTPServer((HOST, PORT), Handler).serve_forever()
-    except KeyboardInterrupt: print("\nLab stopped.")
+    print(f"Lab 39 on http://{HOST}:{PORT} — Ctrl+C to stop.")
+    try: HTTPServer((HOST, PORT), H).serve_forever()
+    except KeyboardInterrupt: pass

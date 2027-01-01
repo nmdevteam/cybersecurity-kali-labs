@@ -1,3 +1,3 @@
 # Lab 89 Hint
 
-> Check `logs/system.log` first, then list hidden files recursively inside `backups/` using `ls -la` or `find`.
+> Request `http://127.0.0.1:8689/sitemap.xml` and open the unlisted URL inside it.

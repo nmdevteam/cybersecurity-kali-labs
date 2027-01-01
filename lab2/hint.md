@@ -1,3 +1,3 @@
 # Lab 2 Hint
 
-> Use `ss -tulpn` (or `netstat -tulpn`) in Terminal 2 to see which high TCP port `python3` opened on `127.0.0.1`, then `curl` it.
+> Check listening sockets with `ss -tulpn` in Terminal 2 to find the port opened by `python3`, then run `curl http://127.0.0.1:<port>`.

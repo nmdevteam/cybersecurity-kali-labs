@@ -1,3 +1,3 @@
-# Hint — Lab 118
+# Lab 118 Hint
 
-Query `/api/items?status=open` and add `&internal=1` to include restricted action items.
+> The `token` value is Base64-encoded first, and the decoded result is shifted with ROT13.

@@ -1,3 +1,3 @@
 # Lab 53 Hint
 
-> Run `nmap -sV -p 10530-10539 127.0.0.1` and connect directly to the non-decoy service using `nc`.
+> Request `http://127.0.0.1:8653/sitemap.xml` and open the unlisted URL inside it.

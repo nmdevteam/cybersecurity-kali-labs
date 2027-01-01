@@ -1,4 +1,0 @@
-Authorized Target: 127.0.0.1
-Port Range: 10450-10459
-Objective: Scan the range with Nmap service detection, distinguish
-decoy banners from the real daemon, and recover the flag.

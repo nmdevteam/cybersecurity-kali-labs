@@ -1,0 +1,2 @@
+Lab 73: Attachment Metadata Check
+Check all directories including hidden entries under cache/.

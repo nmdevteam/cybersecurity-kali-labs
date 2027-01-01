@@ -1,20 +1,19 @@
-# Lab 115: Chain-of-Custody Log Tree
+# Lab 115: Chain-of-Custody Log
 
 - **Module:** 14 — Incident Response and Risk Management Framework
 - **Difficulty:** Advanced
-- **Lab Style:** `fs`
+- **Mechanic:** `nmap_banners`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
-1. `cd lab115`
-2. Inspect `notes/`, `logs/`, and `backups/` — including hidden entries.
-3. Locate and read the hidden artifact file to recover `FLAG{...}`.
+1. **Terminal 1:** `cd lab115 && python3 server/start_lab.py`
+2. **Terminal 2:** Scan `127.0.0.1` ports `12150-12159` with Nmap and inspect the real service banner.
 
-## Challenge
-Investigate this isolated **Chain-of-Custody Log Tree** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
-`rm -rf lab115`
+Press `Ctrl+C` in Terminal 1, then `rm -rf lab115`.

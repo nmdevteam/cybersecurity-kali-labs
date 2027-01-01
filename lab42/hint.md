@@ -1,3 +1,3 @@
 # Lab 42 Hint
 
-> Run `nmap -sV -p 10420-10429 127.0.0.1` and connect directly to the non-decoy service using `nc`.
+> Run `curl -i http://127.0.0.1:8842`, copy the `lab_trace` cookie value, and Base64-decode it.

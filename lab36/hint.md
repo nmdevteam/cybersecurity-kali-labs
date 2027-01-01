@@ -1,3 +1,3 @@
-# Hint — Lab 36
+# Lab 36 Hint
 
-Fetch `http://127.0.0.1:8136/sitemap.xml` to discover the hidden endpoint `/internal-diag-036`.
+> Use `grep -h '^seq=' captures/*.txt | sort` and concatenate the `data=` segments in order.

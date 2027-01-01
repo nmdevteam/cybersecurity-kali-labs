@@ -1,25 +1,26 @@
 import base64
 from http.server import BaseHTTPRequestHandler, HTTPServer
-
-HOST = "127.0.0.1"
-PORT = 8601
-FLAG = base64.b64decode(b"RkxBR3s2ZnVTQWJkNUVjeDhnTX0=").decode("utf-8")
-
-class Handler(BaseHTTPRequestHandler):
+HOST, PORT = "127.0.0.1", 8701
+FLAG = base64.b64decode(b"RkxBR3tPTGdJbzBPQWdXamVRTX0=").decode()
+class H(BaseHTTPRequestHandler):
     def do_GET(self):
-        if self.headers.get("X-Internal-Gateway", "") == "egress-gw-01":
+        if self.path == "/sitemap.xml":
             self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Type", "application/xml")
             self.end_headers()
-            self.wfile.write(f"<h1>Egress Matrix Audit Portal</h1><p>Trusted Header Verified.</p><p>Token: <code>{FLAG}</code></p>".encode("utf-8"))
+            self.wfile.write(b"<?xml version='1.0'?><urlset><url><loc>http://127.0.0.1:8701/</loc></url><url><loc>http://127.0.0.1:8701/beta-101</loc></url></urlset>")
+        elif self.path == "/beta-101":
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
+            self.end_headers()
+            self.wfile.write(f"Hidden Sitemap Route\nToken: {FLAG}\n".encode())
         else:
             self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Type", "text/html")
             self.end_headers()
-            self.wfile.write(f"<h1>Egress Matrix Audit Portal</h1><p>Restricted segment. Provide authorized header.</p><!-- Required header: X-Internal-Gateway: egress-gw-01 -->".encode("utf-8"))
-    def log_message(self, format, *args): return
-
+            self.wfile.write(b"<h1>Egress Matrix Gap Check</h1><p>Check standard XML crawler metadata files.</p>")
+    def log_message(self, *a): return
 if __name__ == "__main__":
-    print(f"Lab 101 listening on http://{HOST}:{PORT} — Ctrl+C to stop.")
-    try: HTTPServer((HOST, PORT), Handler).serve_forever()
-    except KeyboardInterrupt: print("\nLab stopped.")
+    print(f"Lab 101 on http://{HOST}:{PORT} — Ctrl+C to stop.")
+    try: HTTPServer((HOST, PORT), H).serve_forever()
+    except KeyboardInterrupt: pass

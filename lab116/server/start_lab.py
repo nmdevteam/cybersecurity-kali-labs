@@ -1,63 +1,29 @@
 import base64
 from http.server import BaseHTTPRequestHandler, HTTPServer
-
-HOST = "127.0.0.1"
-PORT = 8216
-FLAG = base64.b64decode(b"RkxBR3tZWVNOMGZ6V0FNbVNhZX0=").decode("utf-8")
-
-INDEX_HTML = """<!doctype html>
-<html><head><meta charset="utf-8"><title>Lab 116: Containment Plan Web Server</title></head>
-<body>
-  <h1>Containment Plan Web Server</h1>
-  <p>Staging portal active. No public links listed.</p>
-  <!-- TODO: remove staging crawler rules before launch -->
-</body></html>
-"""
-
-ROBOTS_TXT = """User-agent: *
-Disallow: /status
-Disallow: /staging-diag-116
-"""
-
-DIAG_HTML = f"""<!doctype html>
-<html><head><meta charset="utf-8"><title>Diagnostics</title></head>
-<body><h2>Diagnostics Console</h2><p>Verification Token: {FLAG}</p></body></html>
-"""
-
-class ReconHandler(BaseHTTPRequestHandler):
+from urllib.parse import parse_qs, urlparse
+HOST, PORT = "127.0.0.1", 9116
+FLAG = base64.b64decode(b"RkxBR3tKNFF6ZXE4VUpwOHZMSn0=").decode()
+DATA = {
+    "100": f"Admin Audit Record — Token: {FLAG}",
+    "104": "Standard User Record (ref OiZ2zxzE)",
+}
+class H(BaseHTTPRequestHandler):
     def do_GET(self):
-        if self.path == "/":
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("X-Lab-Env", "staging-debug-yBnQcBmG")
+        u = urlparse(self.path)
+        if u.path == "/invoice":
+            k = parse_qs(u.query).get("num", [""])[0]
+            msg = DATA.get(k, "Record not found")
+            self.send_response(200 if k in DATA else 404)
+            self.send_header("Content-Type", "text/plain")
             self.end_headers()
-            self.wfile.write(INDEX_HTML.encode("utf-8"))
-        elif self.path == "/robots.txt":
-            self.send_response(200)
-            self.send_header("Content-Type", "text/plain; charset=utf-8")
-            self.end_headers()
-            self.wfile.write(ROBOTS_TXT.encode("utf-8"))
-        elif self.path == "/status":
-            self.send_response(200)
-            self.send_header("Content-Type", "text/plain; charset=utf-8")
-            self.end_headers()
-            self.wfile.write(b"OK - check other disallowed paths\n")
-        elif self.path == "/staging-diag-116":
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.end_headers()
-            self.wfile.write(DIAG_HTML.encode("utf-8"))
+            self.wfile.write((msg + "\n").encode())
         else:
-            self.send_response(404)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html")
             self.end_headers()
-            self.wfile.write(b"Not Found\n")
-    def log_message(self, format, *args):
-        return
-
+            self.wfile.write(b"<h1>Containment Isolation Plan</h1><a href='/invoice?num=104'>View My Entry</a>")
+    def log_message(self, *a): return
 if __name__ == "__main__":
-    srv = HTTPServer((HOST, PORT), ReconHandler)
-    print(f"Lab 116 listening on http://{HOST}:{PORT} — Ctrl+C to stop.")
-    try:
-        srv.serve_forever()
-    except KeyboardInterrupt:
-        print("\nLab stopped.")
+    print(f"Lab 116 on http://{HOST}:{PORT} — Ctrl+C to stop.")
+    try: HTTPServer((HOST, PORT), H).serve_forever()
+    except KeyboardInterrupt: pass

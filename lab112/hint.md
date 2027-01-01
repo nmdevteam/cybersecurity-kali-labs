@@ -1,3 +1,3 @@
 # Lab 112 Hint
 
-> Check `logs/system.log` first, then list hidden files recursively inside `backups/` using `ls -la` or `find`.
+> Fetch `/changelog` with `curl` (or View Source) to spot an HTML comment; decode if in plaintext.

@@ -1,20 +1,26 @@
 import base64
 from http.server import BaseHTTPRequestHandler, HTTPServer
-
-HOST = "127.0.0.1"
-PORT = 18539
-FLAG = base64.b64decode(b"RkxBR3tjbWE1VGhlWGVWY3FlTH0=").decode("utf-8")
-
-class Handler(BaseHTTPRequestHandler):
+HOST, PORT = "127.0.0.1", 8677
+FLAG = base64.b64decode(b"RkxBR3s3VUI1RFEwdjNRN3d0cH0=").decode()
+class H(BaseHTTPRequestHandler):
     def do_GET(self):
-        self.send_response(200)
-        self.send_header("Content-Type", "text/plain; charset=utf-8")
-        self.send_header("X-Service-Token", FLAG)
-        self.end_headers()
-        self.wfile.write(b"Status: OK - inspect response headers for diagnostic token.\n")
-    def log_message(self, format, *args): return
-
+        if self.path == "/sitemap.xml":
+            self.send_response(200)
+            self.send_header("Content-Type", "application/xml")
+            self.end_headers()
+            self.wfile.write(b"<?xml version='1.0'?><urlset><url><loc>http://127.0.0.1:8677/</loc></url><url><loc>http://127.0.0.1:8677/beta-77</loc></url></urlset>")
+        elif self.path == "/beta-77":
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
+            self.end_headers()
+            self.wfile.write(f"Hidden Sitemap Route\nToken: {FLAG}\n".encode())
+        else:
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html")
+            self.end_headers()
+            self.wfile.write(b"<h1>MFA Fatigue Alert Burst</h1><p>Check standard XML crawler metadata files.</p>")
+    def log_message(self, *a): return
 if __name__ == "__main__":
-    print(f"Lab 77 listening on {HOST} (discover port in Terminal 2). Ctrl+C to stop.")
-    try: HTTPServer((HOST, PORT), Handler).serve_forever()
-    except KeyboardInterrupt: print("\nLab stopped.")
+    print(f"Lab 77 on http://{HOST}:{PORT} — Ctrl+C to stop.")
+    try: HTTPServer((HOST, PORT), H).serve_forever()
+    except KeyboardInterrupt: pass

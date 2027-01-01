@@ -1,3 +1,3 @@
-# Hint — Lab 54
+# Lab 54 Hint
 
-Look at the HTML comment inside `/`. Try adding `?view=internal` to the URL `/advisory`.
+> Run `curl -i http://127.0.0.1:8854`, copy the `preview_token` cookie value, and Base64-decode it.

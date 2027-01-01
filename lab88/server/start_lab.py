@@ -1,19 +1,18 @@
-import base64, socket
-
-HOST = "127.0.0.1"
-PORT = 18616
-FLAG = base64.b64decode(b"RkxBR3t1ZEhHaElrekdYaFNtWH0=").decode("utf-8")
-
+import base64
+from http.server import BaseHTTPRequestHandler, HTTPServer
+HOST, PORT = "127.0.0.1", 8488
+VAL = base64.b64decode(b"RkxBR3twSkc2Rm9SRUJCUkIwRH0=").decode()
+class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html")
+        self.end_headers()
+        if self.path == "/docs":
+            self.wfile.write(f"<html><body><h2>Notes</h2><p>Public summary.</p><!-- artifact (plaintext): {VAL} --></body></html>".encode())
+        else:
+            self.wfile.write(b"<html><body><h1>Hex Banner Decoding</h1><a href='/docs'>Read Documentation</a></body></html>")
+    def log_message(self, *a): return
 if __name__ == "__main__":
-    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    s.bind((HOST, PORT))
-    s.listen(5)
-    print(f"Lab 88 raw TCP daemon on {HOST} (discover port in Terminal 2). Ctrl+C to stop.")
-    try:
-        while True:
-            conn, _ = s.accept()
-            conn.sendall(f"BANNER: {FLAG.encode().hex()}\r\n".encode("utf-8"))
-            conn.close()
-    except KeyboardInterrupt:
-        print("\nLab stopped.")
+    print(f"Lab 88 on http://{HOST}:{PORT} — Ctrl+C to stop.")
+    try: HTTPServer((HOST, PORT), H).serve_forever()
+    except KeyboardInterrupt: pass

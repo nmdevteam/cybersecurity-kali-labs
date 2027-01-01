@@ -1,3 +1,3 @@
-# Hint — Lab 113
+# Lab 113 Hint
 
-On `/report?name=summary`, check the HTML comment for the internal post-mortem report name (`rca-internal`).
+> Request `http://127.0.0.1:8713/sitemap.xml` and open the unlisted URL inside it.

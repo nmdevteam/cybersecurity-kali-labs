@@ -1,3 +1,3 @@
 # Lab 92 Hint
 
-> Run `nmap -sV -p 10920-10929 127.0.0.1` and connect directly to the non-decoy service using `nc`.
+> Try modifying the numeric `code` parameter in `/asset?code=` to a lower identifier (e.g., `200`).

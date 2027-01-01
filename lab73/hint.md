@@ -1,3 +1,3 @@
-# Hint — Lab 73
+# Lab 73 Hint
 
-Inspect `configs/export.conf` and URL-decode the artifact using Python's `urllib.parse.unquote`.
+> Use `find cache/ -name '.*' -type f` to locate the dotfile, then decode if it uses hexadecimal.

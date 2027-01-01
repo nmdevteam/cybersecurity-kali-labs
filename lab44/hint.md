@@ -1,3 +1,3 @@
 # Lab 44 Hint
 
-> Check `logs/system.log` first, then list hidden files recursively inside `backups/` using `ls -la` or `find`.
+> Try modifying the numeric `num` parameter in `/invoice?num=` to a lower identifier (e.g., `100`).

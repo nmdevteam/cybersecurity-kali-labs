@@ -1,3 +1,3 @@
-# Hint — Lab 111
+# Lab 111 Hint
 
-Inspect `configs/export.conf` and decode the `hex` artifact (`xxd -r -p`).
+> Use `curl -I http://127.0.0.1:8311` to inspect custom `X-` headers; decode the value if it is in reversed text.

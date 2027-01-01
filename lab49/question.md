@@ -2,19 +2,18 @@
 
 - **Module:** 06 — Fundamentals of Scanning and Enumeration
 - **Difficulty:** Intermediate
-- **Lab Style:** `nmap`
+- **Mechanic:** `hidden_dotfile`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
-1. **Terminal 1:** `cd lab49 && python3 server/start_lab.py`
-2. **Terminal 2:** Scan `127.0.0.1` ports `10490-10499` using Nmap, inspect the custom banner, and retrieve `FLAG{...}`.
-*(Skip reading `server/start_lab.py` until after solving.)*
+1. `cd lab49`
+2. Search recursively for hidden dotfiles inside `var_dump/` and recover `FLAG{...}`.
 
-## Challenge
-Investigate this isolated **Hidden Daemon TCP Responder** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
-Press `Ctrl+C` in Terminal 1, then `rm -rf lab49`.
+`rm -rf lab49`

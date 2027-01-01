@@ -1,3 +1,3 @@
-# Hint — Lab 91
+# Lab 91 Hint
 
-Inspect `configs/export.conf` and decode the `hex` artifact (`xxd -r -p`).
+> Run `nmap -sV -p 11910-11919 127.0.0.1`, then connect to the non-decoy port with `nc`.

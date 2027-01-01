@@ -1,3 +1,3 @@
-# Hint — Lab 61
+# Lab 61 Hint
 
-Inspect `configs/export.conf` and decode the `hex` artifact (`xxd -r -p`).
+> Use `find old_conf/ -name '.*' -type f` to locate the dotfile, then decode if it uses ASCII decimal codes.

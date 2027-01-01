@@ -1,3 +1,3 @@
-# Hint — Lab 85
+# Lab 85 Hint
 
-The `/api/token` endpoint rate-limits/blocks external clients. Pass `X-Forwarded-For: 127.0.0.10` (mentioned in the response message).
+> Use `find old_conf/ -name '.*' -type f` to locate the dotfile, then decode if it uses ASCII decimal codes.

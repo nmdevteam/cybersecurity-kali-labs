@@ -1,3 +1,3 @@
-# Hint — Lab 100
+# Lab 100 Hint
 
-Inspect `configs/export.conf` and reverse the string (`rev`).
+> Fetch `/changelog` with `curl` (or View Source) to spot an HTML comment; decode if in ROT13.

@@ -1,20 +1,19 @@
-# Lab 78: Clickjacking Header Audit Web
+# Lab 78: Clickjacking Header Audit
 
 - **Module:** 10 — Web Application Security Testing
 - **Difficulty:** Intermediate-Advanced
-- **Lab Style:** `recon_web`
+- **Mechanic:** `cookie_header`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
 1. **Terminal 1:** `cd lab78 && python3 server/start_lab.py`
-2. **Terminal 2 / Browser:** Investigate `http://127.0.0.1:8178` (headers, HTML source, sitemap, or `/.well-known/`).
-*(Skip reading `server/start_lab.py` until after solving.)*
+2. **Terminal 2:** Inspect the `Set-Cookie` header returned by `http://127.0.0.1:8878`.
 
-## Challenge
-Investigate this isolated **Clickjacking Header Audit Web** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
 Press `Ctrl+C` in Terminal 1, then `rm -rf lab78`.

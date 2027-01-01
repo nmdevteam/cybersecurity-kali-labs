@@ -1,33 +1,17 @@
 import base64
-import socket
-import threading
-
-HOST = "127.0.0.1"
-FLAG = base64.b64decode(b"RkxBR3tOOG1lWUVPMkNjanc2d30=").decode("utf-8")
-
-def serve(port, data):
-    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    s.bind((HOST, port))
-    s.listen(5)
-    while True:
-        try:
-            conn, _ = s.accept()
-            conn.sendall(data)
-            conn.close()
-        except OSError:
-            break
-
+from http.server import BaseHTTPRequestHandler, HTTPServer
+HOST, PORT = "127.0.0.1", 8299
+HDR = base64.b64decode(b"Umt4QlIzdDNUMDEyY2taRlIzTnVRWGRSZW4wPQ==").decode()
+class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html")
+        self.send_header("X-Staging-Key", HDR)
+        self.send_header("X-Build-Mode", "internal")
+        self.end_headers()
+        self.wfile.write(b"<h1>Honeypot Decoy Telemetry</h1><p>Nothing suspicious in the page body.</p>")
+    def log_message(self, *a): return
 if __name__ == "__main__":
-    services = [
-        (10991, b"Echo-Health/1.0 READY (decoy)\r\n"),
-        (10992, b"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nServer: StaticProbe/2.0\r\n\r\nStatus: GREEN\r\n"),
-        (10993, f"LabSync-099/0.9.4 DIAGNOSTIC\r\nRECOVERY_FLAG: {FLAG}\r\n".encode("utf-8")),
-    ]
-    for port, payload in services:
-        threading.Thread(target=serve, args=(port, payload), daemon=True).start()
-    print("Lab 99 running 3 TCP services on 127.0.0.1 (ports 10990-10999). Ctrl+C to stop.")
-    try:
-        threading.Event().wait()
-    except KeyboardInterrupt:
-        print("\nLab stopped.")
+    print(f"Lab 99 on http://{HOST}:{PORT} — Ctrl+C to stop.")
+    try: HTTPServer((HOST, PORT), H).serve_forever()
+    except KeyboardInterrupt: pass

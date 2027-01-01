@@ -1,20 +1,19 @@
-# Lab 37: Robots & Sitemap Breadcrumbs
+# Lab 37: Robots & Sitemap Discovery
 
 - **Module:** 05 — In-Depth Footprinting and Reconnaissance
 - **Difficulty:** Beginner-Intermediate
-- **Lab Style:** `recon_web`
+- **Mechanic:** `hidden_dotfile`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
-1. **Terminal 1:** `cd lab37 && python3 server/start_lab.py`
-2. **Terminal 2 / Browser:** Investigate `http://127.0.0.1:8137` (headers, source, metadata routes) to recover `FLAG{...}`.
-*(Skip reading `server/start_lab.py` until after solving.)*
+1. `cd lab37`
+2. Search recursively for hidden dotfiles inside `var_dump/` and recover `FLAG{...}`.
 
-## Challenge
-Investigate this isolated **Robots & Sitemap Breadcrumbs** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
-Press `Ctrl+C` in Terminal 1, then `rm -rf lab37`.
+`rm -rf lab37`

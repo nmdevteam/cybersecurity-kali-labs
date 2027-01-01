@@ -1,20 +1,19 @@
-# Lab 96: Firewall Rule Precedence Tree
+# Lab 96: Firewall Rule Precedence
 
 - **Module:** 12 — Fundamentals of Evasion: IDS, IPS, Firewalls, and Honeypots
 - **Difficulty:** Advanced
-- **Lab Style:** `fs`
+- **Mechanic:** `chunk_reassembly`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
 1. `cd lab96`
-2. Inspect `notes/`, `logs/`, and `backups/` — including hidden entries.
-3. Locate and read the hidden artifact file to recover `FLAG{...}`.
+2. Inspect all files inside `captures/`, order the fragments by `seq`, and reassemble `FLAG{...}`.
 
-## Challenge
-Investigate this isolated **Firewall Rule Precedence Tree** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
 `rm -rf lab96`

@@ -1,20 +1,19 @@
-# Lab 46: Ephemeral Port Discovery Lab
+# Lab 46: Ephemeral Loopback Discovery
 
 - **Module:** 06 — Fundamentals of Scanning and Enumeration
 - **Difficulty:** Intermediate
-- **Lab Style:** `port`
+- **Mechanic:** `encoded_artifact`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
-1. **Terminal 1:** `cd lab46 && python3 server/start_lab.py`
-2. **Terminal 2:** Enumerate active TCP listeners on `127.0.0.1`, identify the daemon port, and query it with `curl`.
-*(Skip reading `server/start_lab.py` until after solving.)*
+1. `cd lab46`
+2. Inspect `configs/vault.ini` and reverse the two-step encoding.
 
-## Challenge
-Investigate this isolated **Ephemeral Port Discovery Lab** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
-Press `Ctrl+C` in Terminal 1, then `rm -rf lab46`.
+`rm -rf lab46`

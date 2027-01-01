@@ -1,3 +1,3 @@
-# Hint — Lab 16
+# Lab 16 Hint
 
-Fetch `http://127.0.0.1:8116/sitemap.xml` to discover the hidden endpoint `/internal-diag-016`.
+> Fetch `/docs` with `curl` (or View Source) to spot an HTML comment; decode if in plaintext.

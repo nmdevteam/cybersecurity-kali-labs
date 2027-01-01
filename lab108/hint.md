@@ -1,3 +1,3 @@
-# Hint — Lab 108
+# Lab 108 Hint
 
-View the raw HTML source of `http://127.0.0.1:8208/` — an HTML comment reveals the hidden route (`/internal-diag-108`).
+> Use `grep -h '^seq=' captures/*.txt | sort` and concatenate the `data=` segments in order.

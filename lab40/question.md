@@ -1,20 +1,19 @@
-# Lab 40: Dorking Index Archive Tree
+# Lab 40: Search Operator Log Review
 
 - **Module:** 05 — In-Depth Footprinting and Reconnaissance
 - **Difficulty:** Beginner-Intermediate
-- **Lab Style:** `fs`
+- **Mechanic:** `html_comment`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
-1. `cd lab40`
-2. Inspect `notes/`, `logs/`, and `backups/` — including hidden entries.
-3. Locate and read the hidden artifact file to recover `FLAG{...}`.
+1. **Terminal 1:** `cd lab40 && python3 server/start_lab.py`
+2. **Terminal 2:** Follow links on `http://127.0.0.1:8440` and inspect raw HTML source.
 
-## Challenge
-Investigate this isolated **Dorking Index Archive Tree** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
-`rm -rf lab40`
+Press `Ctrl+C` in Terminal 1, then `rm -rf lab40`.

@@ -1,3 +1,3 @@
 # Lab 71 Hint
 
-> Check `logs/system.log` first, then list hidden files recursively inside `backups/` using `ls -la` or `find`.
+> Filter `data/audit.json` for `flagged` or `critical` using `grep` or `jq`.

@@ -1,0 +1,2 @@
+Lab 97: IDS Alert Signature Triage
+Check all directories including hidden entries under archive/.

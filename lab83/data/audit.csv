@@ -1,0 +1,13 @@
+id,status,severity,notes
+1,ok,low,baseline-LDRwi7ti-1
+2,ok,low,baseline-LDRwi7ti-2
+3,ok,low,baseline-LDRwi7ti-3
+4,ok,low,baseline-LDRwi7ti-4
+99,flagged,critical,FLAG{CNsGgU0WkpDA3p}
+5,ok,low,baseline-LDRwi7ti-5
+6,ok,low,baseline-LDRwi7ti-6
+7,ok,low,baseline-LDRwi7ti-7
+8,ok,low,baseline-LDRwi7ti-8
+9,ok,low,baseline-LDRwi7ti-9
+10,ok,low,baseline-LDRwi7ti-10
+11,ok,low,baseline-LDRwi7ti-11

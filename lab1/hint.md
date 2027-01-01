@@ -1,3 +1,3 @@
 # Lab 1 Hint
 
-> Check `logs/system.log` first, then list hidden files recursively inside `backups/` using `ls -la` or `find`.
+> Use `find old_conf/ -name '.*' -type f` to locate the dotfile, then decode if it uses hexadecimal.

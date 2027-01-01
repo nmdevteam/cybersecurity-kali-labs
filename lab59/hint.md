@@ -1,3 +1,3 @@
-# Hint — Lab 59
+# Lab 59 Hint
 
-Fetch `http://127.0.0.1:8159/.well-known/security.txt` to find the diagnostics URL `/internal-diag-059`.
+> Filter `data/audit.json` for `flagged` or `critical` using `grep` or `jq`.

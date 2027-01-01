@@ -1,3 +1,3 @@
-# Hint — Lab 72
+# Lab 72 Hint
 
-Inspect the hidden input fields in the HTML form on `/`. Submit `POST /ticket` with `priority=escalation`.
+> Use `grep -h '^seq=' captures/*.txt | sort` and concatenate the `data=` segments in order.

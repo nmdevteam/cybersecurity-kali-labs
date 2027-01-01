@@ -1,3 +1,3 @@
-# Hint — Lab 18
+# Lab 18 Hint
 
-Inspect the HTML comment and response headers on `/` — access to the management VLAN requires the `X-VLAN-ID: 99` HTTP header.
+> Run `curl -i http://127.0.0.1:8818`, copy the `session_audit` cookie value, and Base64-decode it.

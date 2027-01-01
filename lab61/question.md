@@ -1,20 +1,19 @@
-# Lab 61: Local Accounts Forensics Pack
+# Lab 61: Local Account Audit
 
 - **Module:** 07 — Operating System Security Essentials
 - **Difficulty:** Intermediate
-- **Lab Style:** `crypto_fs`
+- **Mechanic:** `hidden_dotfile`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
 1. `cd lab61`
-2. Inspect `notes/`, `logs/`, and `configs/export.conf` from your Kali terminal.
-3. Identify and decode the `hex` artifact to recover `FLAG{...}`.
+2. Search recursively for hidden dotfiles inside `old_conf/` and recover `FLAG{...}`.
 
-## Challenge
-Investigate this isolated **Local Accounts Forensics Pack** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
 `rm -rf lab61`

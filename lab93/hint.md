@@ -1,3 +1,3 @@
 # Lab 93 Hint
 
-> Check `logs/system.log` first, then list hidden files recursively inside `backups/` using `ls -la` or `find`.
+> Use `grep CRITICAL logs/service.log` to extract the payload, then decode from ASCII decimal codes.

@@ -1,3 +1,3 @@
-# Hint — Lab 70
+# Lab 70 Hint
 
-Inspect `configs/export.conf` and URL-decode the artifact using Python's `urllib.parse.unquote`.
+> The `token` value is Base64-encoded first, and the decoded result is shifted with ROT13.

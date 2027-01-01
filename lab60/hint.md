@@ -1,3 +1,3 @@
-# Hint — Lab 60
+# Lab 60 Hint
 
-Send an `OPTIONS` request to `/api/patch-audit` to see allowed methods, then send the required `POST` request with `X-Audit-Confirm: true`.
+> Use `grep -h '^seq=' captures/*.txt | sort` and concatenate the `data=` segments in order.

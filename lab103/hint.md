@@ -1,3 +1,3 @@
-# Hint — Lab 103
+# Lab 103 Hint
 
-Enumerate listening TCP ports with `ss -tlnp`, then connect to `127.0.0.1:18721` using `nc -nv`.
+> Run `nmap -sV -p 12030-12039 127.0.0.1`, then connect to the non-decoy port with `nc`.

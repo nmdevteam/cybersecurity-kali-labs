@@ -1,3 +1,3 @@
 # Lab 52 Hint
 
-> Run `nmap -sV -p 10520-10529 127.0.0.1` and connect directly to the non-decoy service using `nc`.
+> Fetch `/help` with `curl` (or View Source) to spot an HTML comment; decode if in ROT13.

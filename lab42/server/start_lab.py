@@ -1,33 +1,15 @@
-import base64
-import socket
-import threading
-
-HOST = "127.0.0.1"
-FLAG = base64.b64decode(b"RkxBR3t3emtYR3E4aXBTS0NmUn0=").decode("utf-8")
-
-def serve(port, data):
-    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    s.bind((HOST, port))
-    s.listen(5)
-    while True:
-        try:
-            conn, _ = s.accept()
-            conn.sendall(data)
-            conn.close()
-        except OSError:
-            break
-
+from http.server import BaseHTTPRequestHandler, HTTPServer
+HOST, PORT = "127.0.0.1", 8842
+COOKIE = "lab_trace=RkxBR3tydFM3ZzdnN2ZRV2U4Tn0=; Path=/; SameSite=Lax"
+class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html")
+        self.send_header("Set-Cookie", COOKIE)
+        self.end_headers()
+        self.wfile.write(b"<h1>Staging Subdomain Check</h1><p>Session initialized. Inspect your cookie attributes.</p>")
+    def log_message(self, *a): return
 if __name__ == "__main__":
-    services = [
-        (10421, b"Echo-Health/1.0 READY (decoy)\r\n"),
-        (10422, b"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nServer: StaticProbe/2.0\r\n\r\nStatus: GREEN\r\n"),
-        (10423, f"LabSync-042/0.9.4 DIAGNOSTIC\r\nRECOVERY_FLAG: {FLAG}\r\n".encode("utf-8")),
-    ]
-    for port, payload in services:
-        threading.Thread(target=serve, args=(port, payload), daemon=True).start()
-    print("Lab 42 running 3 TCP services on 127.0.0.1 (ports 10420-10429). Ctrl+C to stop.")
-    try:
-        threading.Event().wait()
-    except KeyboardInterrupt:
-        print("\nLab stopped.")
+    print(f"Lab 42 on http://{HOST}:{PORT} — Ctrl+C to stop.")
+    try: HTTPServer((HOST, PORT), H).serve_forever()
+    except KeyboardInterrupt: pass

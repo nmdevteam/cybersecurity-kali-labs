@@ -1,3 +1,3 @@
-# Hint — Lab 38
+# Lab 38 Hint
 
-View the raw HTML source of `http://127.0.0.1:8138/` — an HTML comment reveals the hidden route (`/internal-diag-038`).
+> Check listening sockets with `ss -tulpn` in Terminal 2 to find the port opened by `python3`, then run `curl http://127.0.0.1:<port>`.

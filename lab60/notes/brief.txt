@@ -1,3 +1,0 @@
-Target URL: http://127.0.0.1:8560
-You are viewing the sample portal as record ID 101.
-Check whether the endpoint enforces authorization across other record IDs.

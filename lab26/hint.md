@@ -1,3 +1,3 @@
-# Hint — Lab 26
+# Lab 26 Hint
 
-Fetch `http://127.0.0.1:8126/.well-known/security.txt` to find the diagnostics URL `/internal-diag-026`.
+> Check listening sockets with `ss -tulpn` in Terminal 2 to find the port opened by `python3`, then run `curl http://127.0.0.1:<port>`.

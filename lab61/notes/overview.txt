@@ -1,0 +1,2 @@
+Lab 61: Local Account Audit
+Check all directories including hidden entries under old_conf/.

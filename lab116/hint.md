@@ -1,3 +1,3 @@
 # Lab 116 Hint
 
-> Request `http://127.0.0.1:8216/robots.txt` with `curl -i` and inspect any disallowed paths.
+> Try modifying the numeric `num` parameter in `/invoice?num=` to a lower identifier (e.g., `100`).

@@ -1,3 +1,3 @@
-# Hint — Lab 97
+# Lab 97 Hint
 
-Find the listening loopback port with `ss -tlnp`, then inspect headers using `curl -i http://127.0.0.1:18679`.
+> Use `find archive/ -name '.*' -type f` to locate the dotfile, then decode if it uses hexadecimal.

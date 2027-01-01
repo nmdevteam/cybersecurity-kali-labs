@@ -1,3 +1,3 @@
-# Hint — Lab 57
+# Lab 57 Hint
 
-Find the listening loopback port with `ss -tlnp`, then inspect headers using `curl -i http://127.0.0.1:18399`.
+> Use `grep CRITICAL logs/service.log` to extract the payload, then decode from hexadecimal.

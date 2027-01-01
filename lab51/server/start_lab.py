@@ -1,19 +1,17 @@
-import base64, socket
-
-HOST = "127.0.0.1"
-PORT = 18357
-FLAG = base64.b64decode(b"RkxBR3tnbTYwZHhRcWQ5eWpvan0=").decode("utf-8")
-
+import base64
+from http.server import BaseHTTPRequestHandler, HTTPServer
+HOST, PORT = "127.0.0.1", 8251
+HDR = base64.b64decode(b"Umt4QlIzdFZWbmQxYTNST1JXRk5RbFZRUm4wPQ==").decode()
+class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html")
+        self.send_header("X-Staging-Key", HDR)
+        self.send_header("X-Build-Mode", "internal")
+        self.end_headers()
+        self.wfile.write(b"<h1>SMB Share Listing Notes</h1><p>Nothing suspicious in the page body.</p>")
+    def log_message(self, *a): return
 if __name__ == "__main__":
-    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    s.bind((HOST, PORT))
-    s.listen(5)
-    print(f"Lab 51 raw TCP daemon on {HOST} (discover port in Terminal 2). Ctrl+C to stop.")
-    try:
-        while True:
-            conn, _ = s.accept()
-            conn.sendall(f"TCP-DAEMON OK\r\nTOKEN: {FLAG}\r\n".encode("utf-8"))
-            conn.close()
-    except KeyboardInterrupt:
-        print("\nLab stopped.")
+    print(f"Lab 51 on http://{HOST}:{PORT} — Ctrl+C to stop.")
+    try: HTTPServer((HOST, PORT), H).serve_forever()
+    except KeyboardInterrupt: pass

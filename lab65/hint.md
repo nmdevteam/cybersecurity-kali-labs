@@ -1,3 +1,3 @@
-# Hint — Lab 65
+# Lab 65 Hint
 
-Inspect `configs/export.conf` and decode the `hex` artifact (`xxd -r -p`).
+> Request `http://127.0.0.1:8665/sitemap.xml` and open the unlisted URL inside it.

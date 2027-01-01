@@ -1,3 +1,3 @@
-# Hint — Lab 107
+# Lab 107 Hint
 
-Inspect `configs/export.conf` and decode the `base64` artifact (`base64 -d`).
+> Filter `data/audit.json` for `flagged` or `critical` using `grep` or `jq`.

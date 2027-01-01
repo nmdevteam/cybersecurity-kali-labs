@@ -1,3 +1,3 @@
-# Hint — Lab 120
+# Lab 120 Hint
 
-Inspect `configs/export.conf` and decode the `base64` artifact (`base64 -d`).
+> Use `grep -h '^seq=' captures/*.txt | sort` and concatenate the `data=` segments in order.

@@ -1,3 +1,3 @@
 # Lab 102 Hint
 
-> Check `logs/system.log` first, then list hidden files recursively inside `backups/` using `ls -la` or `find`.
+> Run `curl -i http://127.0.0.1:8902`, copy the `diag_cookie` cookie value, and Base64-decode it.

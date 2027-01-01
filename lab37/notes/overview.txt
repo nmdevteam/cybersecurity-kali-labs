@@ -1,0 +1,2 @@
+Lab 37: Robots & Sitemap Discovery
+Check all directories including hidden entries under var_dump/.

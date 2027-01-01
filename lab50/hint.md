@@ -1,3 +1,3 @@
-# Hint — Lab 50
+# Lab 50 Hint
 
-Inspect `configs/export.conf` and decode the `rot13` artifact (`tr 'A-Za-z' 'N-ZA-Mn-za-m'`).
+> Check listening sockets with `ss -tulpn` in Terminal 2 to find the port opened by `python3`, then run `curl http://127.0.0.1:<port>`.

@@ -1,20 +1,19 @@
-# Lab 114: Risk Register Audit Archive
+# Lab 114: Risk Register Scoring
 
 - **Module:** 14 — Incident Response and Risk Management Framework
 - **Difficulty:** Advanced
-- **Lab Style:** `crypto_fs`
+- **Mechanic:** `cookie_header`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
-1. `cd lab114`
-2. Inspect `notes/`, `logs/`, and `configs/export.conf` from your Kali terminal.
-3. Identify and decode the `url` artifact to recover `FLAG{...}`.
+1. **Terminal 1:** `cd lab114 && python3 server/start_lab.py`
+2. **Terminal 2:** Inspect the `Set-Cookie` header returned by `http://127.0.0.1:8914`.
 
-## Challenge
-Investigate this isolated **Risk Register Audit Archive** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
-`rm -rf lab114`
+Press `Ctrl+C` in Terminal 1, then `rm -rf lab114`.

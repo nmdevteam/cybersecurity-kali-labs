@@ -1,0 +1,2 @@
+Lab 25: Registry Export Inspection
+Check all directories including hidden entries under old_conf/.

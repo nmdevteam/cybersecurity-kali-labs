@@ -1,3 +1,3 @@
-# Hint — Lab 114
+# Lab 114 Hint
 
-Inspect `configs/export.conf` and URL-decode the artifact using Python's `urllib.parse.unquote`.
+> Run `curl -i http://127.0.0.1:8914`, copy the `preview_token` cookie value, and Base64-decode it.

@@ -1,3 +1,3 @@
 # Lab 99 Hint
 
-> Run `nmap -sV -p 10990-10999 127.0.0.1` and connect directly to the non-decoy service using `nc`.
+> Use `curl -I http://127.0.0.1:8299` to inspect custom `X-` headers; decode the value if it is in Base64.

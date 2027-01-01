@@ -1,20 +1,19 @@
-# Lab 24: Scheduled Cron Job Artifacts
+# Lab 24: Scheduled Cron Job Audit
 
 - **Module:** 03 — Intro To Windows And Linux
 - **Difficulty:** Beginner
-- **Lab Style:** `fs`
+- **Mechanic:** `chunk_reassembly`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
 1. `cd lab24`
-2. Inspect `notes/`, `logs/`, and `backups/` — including hidden entries.
-3. Locate and read the hidden artifact file to recover `FLAG{...}`.
+2. Inspect all files inside `captures/`, order the fragments by `seq`, and reassemble `FLAG{...}`.
 
-## Challenge
-Investigate this isolated **Scheduled Cron Job Artifacts** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
 `rm -rf lab24`

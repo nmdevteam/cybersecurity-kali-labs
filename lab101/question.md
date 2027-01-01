@@ -1,20 +1,19 @@
-# Lab 101: Egress Matrix Audit Portal
+# Lab 101: Egress Matrix Gap Check
 
 - **Module:** 12 — Fundamentals of Evasion: IDS, IPS, Firewalls, and Honeypots
 - **Difficulty:** Advanced
-- **Lab Style:** `webapp`
+- **Mechanic:** `sitemap_xml`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
 1. **Terminal 1:** `cd lab101 && python3 server/start_lab.py`
-2. **Terminal 2:** Inspect `http://127.0.0.1:8601` source and resend the request with the required HTTP header.
-*(Skip reading `server/start_lab.py` until after solving.)*
+2. **Terminal 2:** Enumerate XML site metadata on `http://127.0.0.1:8701` and visit any unlisted routes.
 
-## Challenge
-Investigate this isolated **Egress Matrix Audit Portal** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
 Press `Ctrl+C` in Terminal 1, then `rm -rf lab101`.

@@ -1,20 +1,19 @@
-# Lab 29: Legal Compliance Archive Tree
+# Lab 29: Legal Compliance Case Study
 
 - **Module:** 04 — Exploring DarkWeb
 - **Difficulty:** Beginner
-- **Lab Style:** `fs`
+- **Mechanic:** `sitemap_xml`
 - **Scope:** Localhost (`127.0.0.1`) / Offline only
 
 ## Setup & Execution on Kali Linux
-1. `cd lab29`
-2. Inspect `notes/`, `logs/`, and `backups/` — including hidden entries.
-3. Locate and read the hidden artifact file to recover `FLAG{...}`.
+1. **Terminal 1:** `cd lab29 && python3 server/start_lab.py`
+2. **Terminal 2:** Enumerate XML site metadata on `http://127.0.0.1:8629` and visit any unlisted routes.
 
-## Challenge
-Investigate this isolated **Legal Compliance Archive Tree** lab and recover the unique challenge flag in the format `FLAG{...}`.
+## Objective
+Recover the unique challenge flag (`FLAG{...}`).
 
 ## Hint
-Open `hint.md` if you get stuck (1 hint included).
+See `hint.md` (1 hint included).
 
 ## Cleanup
-`rm -rf lab29`
+Press `Ctrl+C` in Terminal 1, then `rm -rf lab29`.

@@ -1,3 +1,3 @@
-# Hint — Lab 66
+# Lab 66 Hint
 
-Run `curl -i http://127.0.0.1:8166/` and check the custom `X-Diagnostic-Token` HTTP response header.
+> Run `curl -i http://127.0.0.1:8866`, copy the `diag_cookie` cookie value, and Base64-decode it.

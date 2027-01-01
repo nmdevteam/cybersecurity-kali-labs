@@ -1,3 +1,3 @@
 # Lab 19 Hint
 
-> Check `logs/system.log` first, then list hidden files recursively inside `backups/` using `ls -la` or `find`.
+> Run `nmap -sV -p 11190-11199 127.0.0.1`, then connect to the non-decoy port with `nc`.

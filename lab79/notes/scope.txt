@@ -1,0 +1,3 @@
+Target: 127.0.0.1
+Scan range: 11790-11799
+Identify the non-decoy service banner.

@@ -1,3 +1,3 @@
-# Hint — Lab 69
+# Lab 69 Hint
 
-Check the script tags or HTML comment on `/` for a leaked JSON config route (`/telemetry-config.json`).
+> Use `grep CRITICAL logs/service.log` to extract the payload, then decode from ASCII decimal codes.

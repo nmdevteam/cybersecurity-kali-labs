@@ -1,3 +1,3 @@
 # Lab 58 Hint
 
-> Check `logs/system.log` first, then list hidden files recursively inside `backups/` using `ls -la` or `find`.
+> The `token` value is Base64-encoded first, and the decoded result is shifted with ROT13.

@@ -1,3 +1,3 @@
-# Hint — Lab 81
+# Lab 81 Hint
 
-Inspect the default invoice response headers for a tenant hint, then request `/invoice?no=INV-1000` with `X-Tenant-Code: FIN-EXEC`.
+> Use `grep CRITICAL logs/service.log` to extract the payload, then decode from hexadecimal.
