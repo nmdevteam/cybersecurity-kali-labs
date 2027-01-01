@@ -9,10 +9,11 @@
 [![Scope](https://img.shields.io/badge/Scope-Localhost%20127.0.0.1-15803D?style=for-the-badge)](SECURITY.md)
 [![License](https://img.shields.io/badge/License-MIT-6D28D9?style=for-the-badge)](LICENSE)
 [![Educational Use](https://img.shields.io/badge/Use-Educational%20Only-B91C1C?style=for-the-badge)](DISCLAIMER.md)
+[![Live Site](https://img.shields.io/badge/GitHub%20Pages-Live%20Portal-10B981?style=for-the-badge)](https://nmdevteam.github.io/cybersecurity-kali-labs/)
 
 *Built for practical cybersecurity education, ethical hacking training, and defensive security readiness.*
 
-[Browse All 120 Labs](INDEX.md) · [Setup Guide](SETUP.md) · [Lab Methodology](LAB_METHODOLOGY.md) · [Disclaimer](DISCLAIMER.md) · [Contributing](CONTRIBUTING.md)
+[Live Lab Portal & Flag Checker](https://nmdevteam.github.io/cybersecurity-kali-labs/) · [Browse All 120 Labs](INDEX.md) · [Setup Guide](SETUP.md) · [Lab Methodology](LAB_METHODOLOGY.md) · [Disclaimer](DISCLAIMER.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 

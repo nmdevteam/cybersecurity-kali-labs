@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Security &amp; Ethical Hacking Labs — 120 Kali Linux Labs</title>
+  <meta name="description" content="Explore and download 120 hands-on, localhost-isolated Cyber Security &amp; Ethical Hacking Kali Linux labs across 14 modules, complete with an offline SHA-256 Flag Checker." />
+  <meta name="keywords" content="cybersecurity labs, ethical hacking, kali linux, ctf, flag checker, nmap, web security, cryptography, soc, incident response, nmdevteam" />
+  <meta name="author" content="nmdevteam" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#070b14" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cyber Security &amp; Ethical Hacking Labs (120 Labs)" />
+  <meta property="og:description" content="Download individual lab folders (lab1–lab120) as ZIP archives and verify your FLAG{...} solutions securely with the built-in SHA-256 Flag Checker." />
+  <meta property="og:url" content="https://nmdevteam.github.io/cybersecurity-kali-labs/" />
+  <meta property="og:site_name" content="nmdevteam Cybersecurity Labs" />
+
+  <!-- Fonts & Icons (Boxicons default) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <!-- Structured Data (SEO / GEO / AEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Cyber Security & Ethical Hacking — 120 Hands-On Kali Linux Labs",
+    "description": "120 self-contained, localhost-isolated cybersecurity labs spanning 14 modules from fundamentals and Nmap enumeration to web security, cryptography, SOC operations, and incident response.",
+    "provider": {
+      "@type": "Organization",
+      "name": "nmdevteam",
+      "url": "https://github.com/nmdevteam/cybersecurity-kali-labs"
+    },
+    "educationalLevel": "Beginner to Advanced",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#labs">Skip to Labs</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Cybersecurity Labs Home">
+        <span class="brand-icon" aria-hidden="true"><i class="bx bx-shield-quarter"></i></span>
+        <span class="brand-text">
+          <strong>CyberLabs</strong>
+          <small>by nmdevteam</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#checker"><i class="bx bx-flag"></i><span>Flag Checker</span></a>
+        <a href="#labs"><i class="bx bx-folder-open"></i><span>Labs</span></a>
+        <a href="#docs"><i class="bx bx-book-open"></i><span>Docs</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="progress-pill" title="Solved Labs Progress" aria-live="polite">
+          <i class="bx bx-check-circle"></i>
+          <span id="headerProgress">0 / 120</span>
+        </div>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle Light / Dark Mode">
+          <i class="bx bx-sun" id="themeIcon"></i>
+        </button>
+        <a class="icon-btn" href="https://github.com/nmdevteam/cybersecurity-kali-labs" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub" title="View Repository on GitHub">
+          <i class="bx bxl-github"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <i class="bx bx-lock-alt"></i>
+          <span>Educational Use Only &bull; Localhost Isolated (127.0.0.1)</span>
+        </div>
+
+        <h1>120 Hands-On <span class="gradient-text">Cyber Security</span> &amp; Ethical Hacking Labs</h1>
+        <p class="hero-subtitle">
+          Practice across <strong>14 curriculum modules</strong> with self-contained Kali Linux lab folders.
+          Download any lab individually in one click and verify your recovered <code>FLAG{...}</code> privately in your browser.
+        </p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#labs">
+            <i class="bx bx-download"></i>
+            Browse &amp; Download Labs
+          </a>
+          <a class="btn btn-secondary" href="#checker">
+            <i class="bx bx-check-shield"></i>
+            Open Flag Checker
+          </a>
+        </div>
+
+        <div class="stats-grid" role="list" aria-label="Repository highlights">
+          <div class="stat-card" role="listitem">
+            <i class="bx bx-layer"></i>
+            <div>
+              <strong>120</strong>
+              <span>Hands-On Labs</span>
+            </div>
+          </div>
+          <div class="stat-card" role="listitem">
+            <i class="bx bx-grid-alt"></i>
+            <div>
+              <strong>14</strong>
+              <span>Syllabus Modules</span>
+            </div>
+          </div>
+          <div class="stat-card" role="listitem">
+            <i class="bx bx-terminal"></i>
+            <div>
+              <strong>6</strong>
+              <span>Lab Styles</span>
+            </div>
+          </div>
+          <div class="stat-card" role="listitem">
+            <i class="bx bx-chip"></i>
+            <div>
+              <strong>0</strong>
+              <span>External Deps</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flag Checker Spotlight -->
+    <section class="section" id="checker">
+      <div class="container">
+        <div class="checker-card glass">
+          <div class="checker-header">
+            <div>
+              <span class="section-eyebrow"><i class="bx bx-check-shield"></i> Instant Verification</span>
+              <h2>Lab Flag Checker</h2>
+              <p>Select a lab, submit your flag, and track progress locally via SHA-256 hashing. Plaintext flags are never exposed.</p>
+            </div>
+            <div class="overall-progress">
+              <div class="overall-progress-top">
+                <span>Your Progress</span>
+                <strong id="progressPercent">0%</strong>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0" id="progressBarTrack">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+              </div>
+              <div class="overall-progress-meta">
+                <span id="progressCountText">0 of 120 labs solved</span>
+                <button type="button" class="link-btn" id="resetProgressBtn">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <form id="flagForm" class="flag-form" novalidate>
+            <div class="form-field">
+              <label for="labSelect">Select Lab</label>
+              <select id="labSelect" name="labSelect" aria-label="Choose a lab to verify">
+                <option value="">Loading labs...</option>
+              </select>
+            </div>
+            <div class="form-field flag-input-wrap">
+              <label for="flagInput">Enter Flag</label>
+              <div class="input-icon">
+                <i class="bx bx-flag"></i>
+                <input
+                  id="flagInput"
+                  name="flagInput"
+                  type="text"
+                  placeholder="FLAG{your_recovered_flag}"
+                  autocomplete="off"
+                  spellcheck="false"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-action">
+              <button type="submit" class="btn btn-primary btn-block" id="verifyBtn">
+                <i class="bx bx-shield-alt-2"></i>
+                Verify Flag
+              </button>
+            </div>
+          </form>
+
+          <div id="flagResult" class="flag-result" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Labs Explorer -->
+    <section class="section" id="labs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow"><i class="bx bx-folder-open"></i> Individual Downloads</span>
+            <h2>All 120 Labs (<code>lab1</code> – <code>lab120</code>)</h2>
+            <p>Each ZIP download preserves the exact lab folder structure (<code>question.md</code>, <code>hint.md</code>, notes, configs, hidden dotfiles, and local server script).</p>
+          </div>
+          <div class="results-badge" id="resultsCount">Loading...</div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-bar glass" role="search" aria-label="Filter cybersecurity labs">
+          <div class="filter-search">
+            <i class="bx bx-search"></i>
+            <input id="searchInput" type="search" placeholder="Search by lab #, title, module, or style..." aria-label="Search labs" />
+          </div>
+
+          <select id="moduleFilter" aria-label="Filter by module">
+            <option value="">All Modules (14)</option>
+          </select>
+
+          <select id="difficultyFilter" aria-label="Filter by difficulty">
+            <option value="">All Difficulties</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Beginner-Intermediate">Beginner-Intermediate</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Intermediate-Advanced">Intermediate-Advanced</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+
+          <select id="styleFilter" aria-label="Filter by lab style">
+            <option value="">All Styles</option>
+            <option value="fs">fs (Filesystem)</option>
+            <option value="recon_web">recon_web (Web Recon)</option>
+            <option value="crypto_fs">crypto_fs (Crypto / Forensics)</option>
+            <option value="webapp">webapp (Web App)</option>
+            <option value="nmap">nmap (Port Cluster)</option>
+            <option value="port">port (Loopback Daemon)</option>
+          </select>
+
+          <select id="statusFilter" aria-label="Filter by completion status">
+            <option value="">All Status</option>
+            <option value="solved">Solved</option>
+            <option value="unsolved">Unsolved</option>
+          </select>
+
+          <button type="button" class="btn btn-ghost" id="clearFiltersBtn" title="Clear all filters">
+            <i class="bx bx-reset"></i>
+            Clear
+          </button>
+        </div>
+
+        <!-- Labs Grid -->
+        <div id="labsGrid" class="labs-grid" aria-live="polite">
+          <div class="loading-state">
+            <i class="bx bx-loader-alt bx-spin"></i>
+            <span>Loading 120 cybersecurity labs...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documentation & Disclaimer -->
+    <section class="section" id="docs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow"><i class="bx bx-book-bookmark"></i> Repository Documentation</span>
+            <h2>Guides, Policies &amp; Disclaimer</h2>
+            <p>Review setup instructions, methodology, security guarantees, and ethical guidelines before starting.</p>
+          </div>
+        </div>
+
+        <div class="docs-grid">
+          <a class="doc-card glass" href="https://github.com/nmdevteam/cybersecurity-kali-labs/blob/main/DISCLAIMER.md" target="_blank" rel="noopener noreferrer">
+            <span class="doc-icon danger"><i class="bx bx-error-circle"></i></span>
+            <h3>Disclaimer</h3>
+            <p>Authorized, educational use only inside isolated localhost environments.</p>
+          </a>
+          <a class="doc-card glass" href="https://github.com/nmdevteam/cybersecurity-kali-labs/blob/main/SETUP.md" target="_blank" rel="noopener noreferrer">
+            <span class="doc-icon info"><i class="bx bx-wrench"></i></span>
+            <h3>Setup Guide</h3>
+            <p>Prerequisites, Kali Linux setup, execution patterns, and troubleshooting.</p>
+          </a>
+          <a class="doc-card glass" href="https://github.com/nmdevteam/cybersecurity-kali-labs/blob/main/LAB_METHODOLOGY.md" target="_blank" rel="noopener noreferrer">
+            <span class="doc-icon accent"><i class="bx bx-compass"></i></span>
+            <h3>Lab Methodology</h3>
+            <p>5-step solving workflow and practical Kali Linux CLI cheat sheet.</p>
+          </a>
+          <a class="doc-card glass" href="https://github.com/nmdevteam/cybersecurity-kali-labs/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">
+            <span class="doc-icon success"><i class="bx bx-shield"></i></span>
+            <h3>Security Policy</h3>
+            <p>Loopback-only guarantee (127.0.0.1) and responsible issue reporting.</p>
+          </a>
+        </div>
+
+        <div class="disclaimer-banner glass">
+          <i class="bx bx-info-circle"></i>
+          <p>
+            <strong>Responsible Use Notice:</strong> Every lab in this repository is strictly for educational training and authorized testing.
+            Never apply scanning or exploitation techniques against systems you do not own or lack explicit written permission to test.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Cyber Security &amp; Ethical Hacking Labs</strong>
+        <p>Maintained by <a href="https://github.com/nmdevteam" target="_blank" rel="noopener noreferrer">nmdevteam</a> &bull; MIT License</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/nmdevteam/cybersecurity-kali-labs" target="_blank" rel="noopener noreferrer">
+          <i class="bx bxl-github"></i> Repository
+        </a>
+        <a href="https://github.com/nmdevteam/cybersecurity-kali-labs/blob/main/INDEX.md" target="_blank" rel="noopener noreferrer">
+          <i class="bx bx-list-ul"></i> INDEX.md
+        </a>
+        <a href="https://github.com/nmdevteam/cybersecurity-kali-labs/blob/main/DISCLAIMER.md" target="_blank" rel="noopener noreferrer">
+          <i class="bx bx-file"></i> Disclaimer
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lab Details Modal -->
+  <div id="labModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog glass">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges" id="modalBadges"></div>
+          <h3 id="modalTitle">Lab Details</h3>
+          <p id="modalModule" class="modal-module"></p>
+        </div>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close modal">
+          <i class="bx bx-x"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-section">
+          <h4><i class="bx bx-terminal"></i> Quick Start Command</h4>
+          <div class="code-box">
+            <code id="modalCommand"></code>
+            <button type="button" class="btn btn-sm btn-secondary" id="copyCommandBtn">
+              <i class="bx bx-copy"></i> Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h4><i class="bx bx-list-check"></i> Setup &amp; Execution Steps</h4>
+          <ol id="modalSetupList" class="setup-list"></ol>
+        </div>
+
+        <div class="modal-section">
+          <div class="hint-header">
+            <h4><i class="bx bx-bulb"></i> Hint</h4>
+            <button type="button" class="btn btn-sm btn-ghost" id="toggleHintBtn">Show Hint</button>
+          </div>
+          <p id="modalHint" class="hint-box" hidden></p>
+        </div>
+
+        <div class="modal-section">
+          <h4><i class="bx bx-flag"></i> Quick Flag Check</h4>
+          <form id="modalFlagForm" class="modal-flag-form" novalidate>
+            <input id="modalFlagInput" type="text" placeholder="FLAG{...}" autocomplete="off" spellcheck="false" />
+            <button type="submit" class="btn btn-primary">Check</button>
+          </form>
+          <div id="modalFlagResult" class="flag-result" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a id="modalDownloadBtn" class="btn btn-primary" href="#" download>
+          <i class="bx bx-download"></i>
+          Download Lab Folder (.zip)
+        </a>
+        <button type="button" class="btn btn-ghost" id="modalCloseFooterBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
