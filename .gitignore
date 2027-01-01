@@ -1,0 +1,26 @@
+# Python runtime caches (keep lab source/artifacts intact)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local environment secrets
+.env
+.env.local
+
+# NOTE: Do NOT add *.tmp or .* here globally — many labs intentionally
+# include hidden dotfiles (.artifact_*, .hidden/, .vault/) and session.tmp files.
